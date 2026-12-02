@@ -3,307 +3,3292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="manifest.json">
-    <title>Fotograf&iacute;a y Video para XV A&ntilde;os - Foro 7 Producciones</title>
-    <meta name="description" content="Fotograf&iacute;a profesional, video cinematogr&aacute;fico y drone para quincea&ntilde;eras en Le&oacute;n, Guanajuato. Sesi&oacute;n previa, ceremonia, vals, fiesta y &aacute;lbum.">
+    <title>Fotografía y Video para XV Años en León, Gto — Foro 7 Producciones</title>
     <link rel="canonical" href="https://invitados.org/xv-anos.html">
-    <meta property="og:title" content="Fotograf&iacute;a y Video para XV A&ntilde;os - Foro 7 Producciones">
-    <meta property="og:description" content="Capturamos cada momento de tu quincea&ntilde;era: sesi&oacute;n previa, ceremonia, vals, brindis y fiesta.">
-    <meta property="og:url" content="https://invitados.org/xv-anos.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://invitados.org/og-image.webp">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="Fotografía y video de XV años en León, Gto.: sesión en el Templo Expiatorio, película 4K, dron, vals y canción personalizada. Cotiza tus XV por WhatsApp.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Fotografía y Video para XV Años en León, Gto — Foro 7 Produc">
+    <meta property="og:description" content="Fotografía y video profesional para quinceañeras en León, Guanajuato. Paquetes con precio en línea. Ses">
+    <meta property="og:image" content="https://img.youtube.com/vi/wSwprNCSmNk/maxresdefault.jpg">
+    <meta property="og:url" content="https://invitados.org">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
     <style>
-        .xv-hero {
-            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+        :root {
+            --primary: #0a0a0f;
+            --secondary: #d4af37;
+            --accent: #b8860b;
+            --light: #fafafa;
+            --gray: #6b7280;
+            --dark: #050507;
+            --glass: rgba(255,255,255,0.05);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f5d67b 50%, #d4af37 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+        /* PRELOADER */
+        .preloader {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--primary);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .preloader.hidden { opacity: 0; visibility: hidden; }
+        .preloader-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
             color: #fff;
-            padding: 140px 20px 72px;
-            text-align: center;
+            animation: pulse-loader 1.5s infinite;
         }
-        .xv-hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.2rem, 5vw, 3.4rem);
-            margin-bottom: 14px;
+        .preloader-logo span { color: var(--secondary); }
+        @keyframes pulse-loader {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.95); }
         }
-        .xv-hero p {
-            max-width: 760px;
-            margin: 0 auto 28px;
-            opacity: .92;
-            font-size: 1.05rem;
-            line-height: 1.7;
+
+        /* CURSOR CUSTOM */
+        .cursor {
+            width: 20px; height: 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s, opacity 0.15s;
+            mix-blend-mode: difference;
         }
-        .xv-hero-img {
-            max-width: 380px;
-            max-height: 500px;
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
-            margin: 0 auto 28px;
-            display: block;
-            box-shadow: 0 12px 40px rgba(0,0,0,.25);
+        .cursor.hover { transform: scale(2); opacity: 0.5; }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 20px 50px;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .xv-stats {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 32px;
-            margin-bottom: 28px;
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
-        .xv-stat {
-            text-align: center;
-        }
-        .xv-stat strong {
-            display: block;
-            font-size: 1.8rem;
-            font-family: 'Playfair Display', serif;
-        }
-        .xv-stat span {
-            font-size: .88rem;
-            opacity: .85;
-        }
-        .xv-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .xv-section {
-            max-width: 1180px;
+        .nav-container {
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 72px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .xv-section h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--color-heading);
-            text-align: center;
-            margin-bottom: 14px;
+        .nav-logo {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            text-decoration: none;
         }
-        .xv-section > p {
-            text-align: center;
-            color: var(--color-text-muted);
-            max-width: 720px;
-            margin: 0 auto 42px;
-            line-height: 1.7;
+        .nav-logo h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            letter-spacing: 3px;
         }
-        .xv-grid {
+        .nav-logo span {
+            color: var(--secondary);
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        .nav-menu a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover { color: #fff; }
+        .nav-menu a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 12px 30px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .nav-cta:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 30px;
+            height: 2px;
+            background: #fff;
+            transition: 0.3s;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: var(--primary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://img.youtube.com/vi/wSwprNCSmNk/maxresdefault.jpg') center/cover;
+            opacity: 0.3;
+            transform: scale(1.1);
+            animation: hero-zoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes hero-zoom {
+            0% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(10,10,15,0.9) 0%, rgba(10,10,15,0.7) 50%, rgba(10,10,15,0.9) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 50px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
         }
-        .xv-card {
-            background: var(--color-bg-card);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 24px;
-            min-height: 170px;
+        .hero-text {
+            perspective: 1000px;
         }
-        .xv-card i {
-            color: var(--color-primary);
-            font-size: 1.7rem;
-            margin-bottom: 14px;
+
+        /* Estados iniciales para animaciones Anime.js */
+        .hero-tag,
+        .hero-description,
+        .hero-buttons .btn {
+            opacity: 0;
         }
-        .xv-card h3 {
-            color: var(--color-heading);
-            margin-bottom: 8px;
+
+        .hero h1 .char {
+            display: inline-block;
+            opacity: 0;
+            transform-style: preserve-3d;
         }
-        .xv-card p {
-            color: var(--color-text);
-            font-size: .92rem;
-            line-height: 1.6;
-            margin: 0;
+
+        .hero h1 .highlight {
+            color: var(--secondary);
+            font-style: italic;
         }
-        .xv-moments {
+
+        /* Stat Cards 3D */
+        .hero-stats {
+            perspective: 1500px;
+        }
+
+        .stat-card {
+            opacity: 0;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            cursor: pointer;
+        }
+
+        .stat-card .stat-inner {
+            transform-style: preserve-3d;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Particulas flotantes */
+        .hero-particles {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        /* Lineas decorativas animadas */
+        .hero-lines {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+            height: 1px;
+            width: 200px;
+            opacity: 0.3;
+        }
+
+        /* Efecto glow en titulo */
+        .hero h1 {
+            text-shadow: 0 0 0 transparent;
+            transition: text-shadow 0.5s;
+        }
+
+        .hero h1.glow {
+            text-shadow: 0 0 40px rgba(212,175,55,0.3), 0 0 80px rgba(212,175,55,0.1);
+        }
+
+        /* Floating badge */
+        .hero-badge {
+            position: absolute;
+            top: 20%;
+            right: 5%;
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .hero-badge span {
+            color: var(--secondary);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge strong {
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+        }
+
+        /* ========== ANIMACIONES 3D GLOBALES ========== */
+
+        /* Section Headers Animation */
+        .section-header {
+            perspective: 1000px;
+        }
+
+        .section-tag,
+        .section-title,
+        .section-subtitle {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        /* Services Cards 3D */
+        .services-grid {
+            perspective: 2000px;
+        }
+
+        .service-card {
+            opacity: 0;
+            transform: translateY(100px) rotateX(15deg);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotateY(360deg);
+        }
+
+        /* Packages Cards 3D */
+        .packages-grid {
+            perspective: 2000px;
+        }
+
+        .package-card {
+            opacity: 0;
+            transform: translateZ(-200px) rotateY(25deg);
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+        }
+
+        .package-card.featured {
+            transform: translateZ(-200px) scale(1.05);
+        }
+
+        .package-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(212,175,55,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .package-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Videos Cards 3D */
+        .videos-grid {
+            perspective: 2000px;
+        }
+
+        .video-card {
+            opacity: 0;
+            transform: scale(0.8) rotateY(-15deg);
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-card img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .video-play {
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .video-card:hover .video-play {
+            transform: scale(1.3);
+            background: var(--secondary);
+        }
+
+        /* Gallery Items 3D */
+        .gallery-grid {
+            perspective: 2000px;
+        }
+
+        .gallery-item {
+            opacity: 0;
+            transform: scale(0.7) translateZ(-100px);
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+        }
+
+        .gallery-item img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s;
+        }
+
+        .gallery-item:hover {
+            z-index: 10;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-zoom {
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-zoom {
+            transform: scale(1.2) rotate(90deg);
+        }
+
+        /* Events Cards 3D */
+        .events-grid {
+            perspective: 2000px;
+        }
+
+        .event-card {
+            opacity: 0;
+            transform: translateY(80px) rotateX(10deg);
+            transform-style: preserve-3d;
+            transition: transform 0.4s, box-shadow 0.4s, opacity 0.4s;
+        }
+
+        .filter-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .filter-btn:hover::before,
+        .filter-btn.active::before {
+            width: 100%;
+        }
+
+        /* Testimonials 3D */
+        .testimonials-slider {
+            perspective: 1500px;
+        }
+
+        .testimonial-card {
+            opacity: 0;
+            transform: translateX(-100px) rotateY(-20deg);
+            transform-style: preserve-3d;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .testimonial-quote {
+            position: relative;
+        }
+
+        .testimonial-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .testimonial-stars i {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        /* Contact Section 3D */
+        .contact-grid {
+            perspective: 2000px;
+        }
+
+        .contact-info,
+        .contact-form {
+            opacity: 0;
+            transform: translateZ(-150px);
+        }
+
+        .contact-info {
+            transform: translateX(-100px) rotateY(-10deg);
+        }
+
+        .contact-form {
+            transform: translateX(100px) rotateY(10deg);
+        }
+
+        .contact-item {
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px) scale(1.02);
+        }
+
+        /* Form inputs animation */
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(212,175,55,0.2);
+        }
+
+        /* Floating elements decoration */
+        .floating-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(212,175,55,0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Mouse follower glow */
+        .section-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        body:hover .section-glow {
+            opacity: 1;
+        }
+
+        /* Reveal animations for scroll */
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-100px) rotateY(-15deg);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(100px) rotateY(15deg);
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(100px) rotateX(15deg);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        /* Music Player Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #b8860b 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.6);
+        }
+
+        .music-toggle i {
+            font-size: 1.4rem;
+            color: var(--primary);
+            z-index: 2;
+        }
+
+        .music-toggle .music-waves {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .music-toggle .wave {
+            width: 4px;
+            height: 15px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: musicWave 0.8s ease-in-out infinite;
+        }
+
+        .music-toggle .wave:nth-child(1) { animation-delay: 0s; height: 10px; }
+        .music-toggle .wave:nth-child(2) { animation-delay: 0.1s; height: 20px; }
+        .music-toggle .wave:nth-child(3) { animation-delay: 0.2s; height: 15px; }
+        .music-toggle .wave:nth-child(4) { animation-delay: 0.3s; height: 25px; }
+        .music-toggle .wave:nth-child(5) { animation-delay: 0.4s; height: 12px; }
+
+        .music-toggle.paused .music-waves {
+            display: none;
+        }
+
+        .music-toggle.paused .play-icon {
+            display: block;
+        }
+
+        .music-toggle .play-icon {
+            display: none;
+        }
+
+        .music-toggle:not(.paused) .play-icon {
+            display: none;
+        }
+
+        .music-toggle:not(.paused) .music-waves {
+            display: flex;
+        }
+
+        @keyframes musicWave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+
+        .music-toggle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        .music-toggle.paused::before {
+            animation: none;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .music-tooltip {
+            position: absolute;
+            left: 75px;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .music-toggle:hover .music-tooltip {
+            opacity: 1;
+        }
+
+        .music-tooltip::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 6px solid transparent;
+            border-right-color: var(--primary);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        .hero-tag::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--secondary);
+        }
+        .hero h1 {
+            font-size: 5.5rem;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+        .hero h1 .highlight {
+            color: var(--secondary);
+            font-style: italic;
+        }
+        .hero-description {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            max-width: 500px;
+            line-height: 1.9;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 18px 45px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero-visual {
+            position: relative;
+            /* Usamos Anime.js para las animaciones */
+        }
+        .hero-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
         }
-        .xv-moment {
-            background: var(--color-bg-alt);
-            border: 1px solid var(--color-border-light);
-            border-radius: 12px;
-            padding: 22px;
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
             text-align: center;
+            transition: all 0.3s;
         }
-        .xv-moment i {
-            color: var(--color-primary);
+        .stat-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1;
+        }
+        .stat-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator i { font-size: 1.2rem; }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTION STYLES */
+        section { padding: 120px 0; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 50px; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .section-tag::before, .section-tag::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--secondary);
+        }
+        .section-title {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* SERVICIOS */
+        .services { background: #fff; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            padding: 50px 40px;
+            background: var(--light);
+            border: 1px solid #eee;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--secondary);
+            transition: height 0.4s;
+        }
+        .service-card:hover::before { height: 100%; }
+        .service-card:hover {
+            background: #fff;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+        }
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        .service-card:hover .service-icon {
+            background: var(--secondary);
+        }
+        .service-icon i {
             font-size: 1.5rem;
+            color: var(--secondary);
+            transition: color 0.3s;
+        }
+        .service-card:hover .service-icon i { color: var(--primary); }
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* PAQUETES */
+        .packages { background: var(--primary); }
+        .packages .section-tag { color: var(--secondary); }
+        .packages .section-title { color: #fff; }
+        .packages .section-subtitle { color: rgba(255,255,255,0.75); }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .package-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 50px 40px;
+            position: relative;
+            transition: all 0.4s;
+        }
+        .package-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+        .package-card.featured {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--secondary);
+        }
+        .package-badge {
+            position: absolute;
+            top: 0;
+            right: 30px;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 10px 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .package-card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
             margin-bottom: 10px;
         }
-        .xv-moment h3 {
-            color: var(--color-heading);
+        .package-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 30px;
+        }
+        .package-price span {
             font-size: 1rem;
-            margin-bottom: 6px;
+            color: rgba(255,255,255,0.5);
         }
-        .xv-moment p {
-            color: var(--color-text-muted);
-            font-size: .88rem;
-            line-height: 1.5;
-            margin: 0;
+        .package-card ul {
+            list-style: none;
+            margin-bottom: 40px;
         }
-        .xv-cta {
-            background: var(--color-bg-alt);
+        .package-card ul li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .package-card ul li i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+        .package-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* VIDEOS */
+        .videos { background: #fff; }
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .video-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            group: video;
+        }
+        .video-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .video-card:hover img { transform: scale(1.1); }
+        .video-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+        .video-card:hover .video-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%);
+        }
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .video-play i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-left: 5px;
+        }
+        .video-card:hover .video-play {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .video-info h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .video-info span {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* VIDEO MODAL */
+        .video-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .video-modal.active { opacity: 1; visibility: visible; }
+        .video-modal-content {
+            width: 90%;
+            max-width: 1000px;
+            aspect-ratio: 16/9;
+        }
+        .video-modal-content iframe {
+            width: 100%;
+            height: 100%;
+        }
+        .video-modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .video-modal-close:hover { color: var(--secondary); }
+
+        /* GALERIA */
+        .gallery { background: var(--dark); padding: 120px 0; }
+        .gallery .section-title, .gallery .section-subtitle { color: #fff; }
+        .gallery .section-subtitle { color: rgba(255,255,255,0.6); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0);
+            transition: background 0.3s;
+        }
+        .gallery-item:hover::after { background: rgba(0,0,0,0.3); }
+        .gallery-zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: #fff;
+            font-size: 2rem;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-zoom { transform: translate(-50%, -50%) scale(1); }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 20px;
+            transition: color 0.3s;
+        }
+        .lightbox-nav:hover { color: var(--secondary); }
+        .lightbox-prev { left: 30px; }
+        .lightbox-next { right: 30px; }
+
+        /* EVENTOS */
+        .events { background: #fff; }
+        .events-filter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        .filter-btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid #ddd;
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .event-card {
+            background: var(--light);
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid #eee;
+        }
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .event-header {
+            padding: 30px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .event-header.boda { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .event-header.xv { background: var(--gradient); }
+        .event-type {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        .event-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            margin-top: 10px;
+        }
+        .event-date {
+            font-size: 0.85rem;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        .event-body { padding: 25px; text-align: center; }
+        .event-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .event-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* TESTIMONIOS */
+        .testimonials { background: var(--light); }
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
             text-align: center;
-            padding: 72px 20px;
+            padding: 60px;
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
         }
-        .xv-cta h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--color-heading);
-            margin-bottom: 12px;
+        .testimonial-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--primary);
+            line-height: 1.6;
+            margin-bottom: 40px;
         }
-        .xv-cta p {
-            color: var(--color-text-muted);
-            max-width: 680px;
-            margin: 0 auto 24px;
-            line-height: 1.7;
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
         }
-    </style>
-    <script>
-        (function() {
-            const theme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .testimonial-info h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        .testimonial-info span {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .testimonial-stars {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* CONTACTO */
+        .contact { background: #fff; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+        }
+        .contact-info h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .contact-info > p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--light);
+            border-left: 3px solid var(--secondary);
+            transition: all 0.3s;
+        }
+        .contact-item:hover {
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: translateX(5px);
+        }
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .contact-item-text h4 {
+            font-size: 0.85rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .contact-item-text span {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .contact-item-text a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-link:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 50px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .submit-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 998;
+            box-shadow: 0 5px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.5);
+        }
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background: #fff;
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 80px 0 30px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-brand h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .footer-brand h3 span { color: var(--secondary); }
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+        }
+        .footer-links h4 {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--secondary); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 4rem; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-visual { display: none; }
+            .services-grid, .packages-grid, .videos-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .events-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .nav-menu {
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+            }
+            .nav-menu.active { opacity: 1; visibility: visible; }
+            .nav-cta { display: none; }
+            .hamburger { display: flex; }
+
+            section { padding: 80px 0; }
+            .container { padding: 0 20px; }
+
+            .hero { min-height: 100vh; }
+            .hero-content { padding: 0 20px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-description { font-size: 1rem; }
+            .hero-buttons { justify-content: center; }
+
+            .section-title { font-size: 2.5rem; }
+
+            .services-grid, .packages-grid, .videos-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) { grid-column: span 2; }
+            .events-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .events-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+        }
+    
+        .nav-active { color: var(--secondary) !important; }
+        .nav-active::after { width: 100% !important; }
+        </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://invitados.org/#negocio", "name": "Foro 7 Producciones", "alternateName": "Foro 7", "url": "https://invitados.org/", "logo": "https://invitados.org/logo.png", "image": "https://invitados.org/foro7.jpg", "description": "Negocio familiar de fotografía y video con tres generaciones de tradición en León, Guanajuato: bodas, XV años y eventos con video 4K, dron, invitaciones web y música personalizada. También en Puerto Vallarta y Nuevo Vallarta.", "telephone": "+52 477 920 3776", "address": {"@type": "PostalAddress", "streetAddress": "Padilla 112, Cumbres de Arbide", "addressLocality": "León", "addressRegion": "Guanajuato", "addressCountry": "MX"}, "areaServed": [{"@type": "City", "name": "León"}, {"@type": "State", "name": "Guanajuato"}, {"@type": "City", "name": "Puerto Vallarta"}, {"@type": "City", "name": "Nuevo Vallarta"}], "priceRange": "$$", "sameAs": ["https://www.instagram.com/foro7/", "https://www.facebook.com/Foro7Prod/", "https://www.facebook.com/forosiete", "https://www.youtube.com/@Foro7", "https://www.tiktok.com/@forosietefotograf", "https://www.google.com/maps?cid=10694629992832282037", "https://mx.pinterest.com/foro7/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fotografía y video de bodas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fotografía y video de XV años"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tomas aéreas con dron 4K"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Invitaciones web"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fotografía y video para empresas"}}], "founder": {"@type": "Person", "name": "Arturo Cruz Armenta"}, "employee": [{"@type": "Person", "name": "Arturo Cruz Armenta", "jobTitle": "Director, fotografía y video"}, {"@type": "Person", "name": "María Fabiola Calvillo Rocha"}], "hasMap": "https://www.google.com/maps?cid=10694629992832282037", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00"}], "geo": {"@type": "GeoCoordinates", "latitude": 21.1270542, "longitude": -101.7038323}}</script>
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Foro 7 Producciones">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <div id="shared-header"></div>
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">Foro <span>7</span></div>
+    </div>
 
-    <section class="xv-hero">
-        <h1>Fotograf&iacute;a y Video para XV A&ntilde;os</h1>
-        <p>Capturamos la magia de tu quincea&ntilde;era en Le&oacute;n, Guanajuato. Desde la sesi&oacute;n previa hasta el &uacute;ltimo baile, cada momento queda inmortalizado con calidad cinematogr&aacute;fica.</p>
-        <img src="images/gallery/quinceanera-elegante.webp" alt="Quincea&ntilde;era elegante en Le&oacute;n Guanajuato" class="xv-hero-img" width="400" height="510" loading="eager">
-        <div class="xv-stats">
-            <div class="xv-stat"><strong>300+</strong><span>Quincea&ntilde;eras</span></div>
-            <div class="xv-stat"><strong>15+</strong><span>A&ntilde;os de experiencia</span></div>
-            <div class="xv-stat"><strong>✓</strong><span>Contrato claro</span></div>
-        </div>
-        <div class="xv-actions">
-            <a href="https://wa.me/5214779203776?text=Hola%2C%20quiero%20cotizar%20foto%20y%20video%20para%20XV%20a%C3%B1os" class="cta-button primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Cotizar XV a&ntilde;os</a>
-            <a href="#xv-carousel" class="cta-button secondary"><i class="fas fa-images"></i> Ver carrusel</a>
-            <a href="paquetes.html" class="cta-button secondary"><i class="fas fa-box-open"></i> Ver paquetes</a>
-        </div>
-    </section>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor" id="cursor"></div>
 
-    <section class="service-carousel-section" id="xv-carousel" aria-labelledby="xv-carousel-title" data-service-carousel data-carousel-label="XV a&ntilde;os">
-        <div class="service-carousel-heading">
-            <span class="section-kicker"><i class="fas fa-crown"></i> XV reales</span>
-            <h2 id="xv-carousel-title">Carrusel de XV a&ntilde;os</h2>
-            <p>Retratos, sesi&oacute;n previa, vestido, ceremonia y fiesta para que veas el estilo antes de apartar fecha.</p>
-        </div>
-        <div class="service-carousel-shell">
-            <button class="service-carousel-btn prev" type="button" data-carousel-prev aria-label="Ver foto anterior de XV a&ntilde;os"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-            <div class="service-carousel-track" tabindex="0" aria-label="Galer&iacute;a deslizable de XV a&ntilde;os" data-carousel-track>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/xv-expiatorio-leon-foro7.webp" alt="Quincea&ntilde;era frente al Expiatorio de Le&oacute;n" width="1024" height="1536" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Sesi&oacute;n con locaci&oacute;n</h3><p>Buscamos fondos con presencia para que el retrato se sienta editorial y personal.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/xv-retrato-lila-foro7.webp" alt="Retrato de quincea&ntilde;era con vestido lila" width="1024" height="1536" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Retratos cuidados</h3><p>Direcci&oacute;n amable para manos, mirada y postura, sin hacerla sentir inc&oacute;moda.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/xv-vestido-rojo-foro7.webp" alt="Quincea&ntilde;era con vestido rojo en sesi&oacute;n formal" width="1024" height="1536" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Vestido protagonista</h3><p>El color, la textura y el movimiento del vestido tienen su propio momento.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/xv-vestido-rosa-foro7.webp" alt="Quincea&ntilde;era con vestido rosa en retrato elegante" width="1024" height="1536" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Estilo elegante</h3><p>Composiciones limpias para que las fotos sirvan para cuadro, &aacute;lbum y redes.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/quinceanera-elegante.webp" alt="Quincea&ntilde;era elegante fotografiada por Foro 7" width="1200" height="1800" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Foto y video del d&iacute;a</h3><p>Cubrimos misa, vals, brindis, familia y todos los momentos que pasan r&aacute;pido.</p></div>
-                </article>
-            </div>
-            <button class="service-carousel-btn next" type="button" data-carousel-next aria-label="Ver siguiente foto de XV a&ntilde;os"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-        </div>
-        <div class="service-carousel-dots" aria-label="Navegaci&oacute;n del carrusel de XV a&ntilde;os" data-carousel-dots></div>
-        <div class="service-carousel-cta">
-            <a href="https://wa.me/5214779203776?text=Hola%2C%20vi%20el%20carrusel%20de%20XV%20y%20quiero%20cotizar%20mi%20fecha" class="cta-button primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Cotizar mis XV</a>
-        </div>
-    </section>
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop preload="none">
+        <source src="background-music.mp3" type="audio/mpeg">
+<body>
 
-    <section class="xv-section">
-        <h2>&iquest;Qu&eacute; incluye?</h2>
-        <p>Nuestro servicio de fotograf&iacute;a y video para XV a&ntilde;os cubre cada etapa de la celebraci&oacute;n con equipo profesional y atenci&oacute;n al detalle.</p>
-        <div class="xv-grid">
-            <article class="xv-card">
-                <i class="fas fa-camera-retro"></i>
-                <h3>Sesi&oacute;n previa</h3>
-                <p>Sesi&oacute;n de fotos en locaci&oacute;n antes del evento para retratos, cambios de vestuario y tomas creativas sin prisa.</p>
-            </article>
-            <article class="xv-card">
-                <i class="fas fa-church"></i>
-                <h3>Ceremonia religiosa</h3>
-                <p>Cobertura completa de la misa de acci&oacute;n de gracias, desde la entrada hasta la bendici&oacute;n final.</p>
-            </article>
-            <article class="xv-card">
-                <i class="fas fa-music"></i>
-                <h3>Fiesta y vals</h3>
-                <p>Foto y video de la recepci&oacute;n, el vals, el brindis, el cambio de zapato, la &uacute;ltima mu&ntilde;eca y todos los momentos especiales.</p>
-            </article>
-            <article class="xv-card">
-                <i class="fas fa-helicopter"></i>
-                <h3>Tomas con drone</h3>
-                <p>Perspectivas a&eacute;reas del sal&oacute;n, la locaci&oacute;n de la sesi&oacute;n y tomas cinematogr&aacute;ficas que marcan la diferencia.</p>
-            </article>
-            <article class="xv-card">
-                <i class="fas fa-book-open"></i>
-                <h3>&Aacute;lbum impreso</h3>
-                <p>&Aacute;lbum profesional dise&ntilde;ado con las mejores fotos del d&iacute;a, listo para conservar como recuerdo.</p>
-            </article>
-            <article class="xv-card">
-                <i class="fas fa-film"></i>
-                <h3>Video highlight</h3>
-                <p>Video corto editado con m&uacute;sica, los mejores momentos y calidad cinematogr&aacute;fica para compartir en redes.</p>
-            </article>
-        </div>
-    </section>
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">Foro <span>7</span></div>
+    </div>
+    <div class="cursor" id="cursor"></div>
 
-    <section class="xv-section">
-        <h2>Momentos que capturamos</h2>
-        <p>Cada quincea&ntilde;era tiene momentos &uacute;nicos. Estos son algunos de los que nunca dejamos pasar.</p>
-        <div class="xv-moments">
-            <div class="xv-moment">
-                <i class="fas fa-spa"></i>
-                <h3>Arreglo personal</h3>
-                <p>Maquillaje, peinado, el vestido y los nervios previos al gran d&iacute;a.</p>
-            </div>
-            <div class="xv-moment">
-                <i class="fas fa-cross"></i>
-                <h3>Misa</h3>
-                <p>La entrada a la iglesia, la bendici&oacute;n y los momentos de fe en familia.</p>
-            </div>
-            <div class="xv-moment">
-                <i class="fas fa-shoe-prints"></i>
-                <h3>Vals y cambio de zapato</h3>
-                <p>El primer vals con pap&aacute;, chambelanes y el momento del cambio de zapato.</p>
-            </div>
-            <div class="xv-moment">
-                <i class="fas fa-glass-cheers"></i>
-                <h3>Brindis</h3>
-                <p>Las palabras de los padres, padrinos y seres queridos que emocionan a todos.</p>
-            </div>
-            <div class="xv-moment">
-                <i class="fas fa-compact-disc"></i>
-                <h3>Fiesta</h3>
-                <p>El baile, la convivencia, las sorpresas y toda la energ&iacute;a de la celebraci&oacute;n.</p>
+    </audio>
+
+    <!-- MUSIC TOGGLE BUTTON -->
+    <button class="music-toggle paused" id="musicToggle" aria-label="Toggle music">
+        <div class="music-waves">
+            <span class="wave"></span>
+            <span class="wave"></span>
+            <span class="wave"></span>
+            <span class="wave"></span>
+            <span class="wave"></span>
+        </div>
+        <i class="fas fa-play play-icon"></i>
+        <span class="music-tooltip">Reproducir música</span>
+    </button>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="logo-nav.webp" width="126" height="52" alt="Foro 7 Producciones" style="height:52px;width:auto;display:block;">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="bodas.html">Bodas</a></li>
+                <li><a href="xv-anos.html" class="nav-active">XV A&ntilde;os</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="empresas.html">Empresas</a></li>
+                <li><a href="corporativo.html">Corporativo</a></li>
+                <li><a href="redes.html">Redes</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#paquetes">Paquetes</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#referidos">Referidos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="https://wa.me/5214779203776" class="nav-cta">Cotizar</a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
-    </section>
+    </nav>
 
-    <section class="xv-cta">
-        <h2>&iquest;Lista para sus XV a&ntilde;os?</h2>
-        <p>Pl&aacute;ticanos la fecha, el estilo y lo que sue&ntilde;as para tu quincea&ntilde;era. Te armamos una propuesta a la medida.</p>
-        <a href="https://wa.me/5214779203776?text=Hola%2C%20quiero%20informacion%20de%20foto%20y%20video%20para%20XV%20a%C3%B1os" class="cta-button primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Pedir informaci&oacute;n</a>
-    </section>
+    <main>
+        <!-- HERO -->
+        <section id="inicio" class="hero">
+            <div class="hero-bg" style="background-image:url('https://img.youtube.com/vi/wSwprNCSmNk/maxresdefault.jpg');"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-lines" id="heroLines"></div>
+            <div class="hero-badge"><span>Tradición</span><strong>3</strong><span>generaciones</span></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-tag">León, Guanajuato</div>
+                    <h1>Fotografía y video de XV años en León</h1>
+                    <p class="hero-description">Fotografía y video profesional para quinceañeras en León, Guanajuato. Hacemos de tu transición a mujer un recuerdo mágico para siempre.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/5214779203776?text=Hola%2C%20me%20interesa%20cotizar%20fotograf%C3%ADa%20para%20mis%20XV%20A%C3%B1os" class="btn btn-primary">
+                            <i class="fab fa-whatsapp"></i> Cotizar mis XV
+                        </a>
+                        <a href="#paquetes" class="btn btn-outline">
+                            <i class="fas fa-dollar-sign"></i> Ver Paquetes
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-stats">
+                        <div class="stat-card"><div class="stat-number" data-count="15">15+</div><div class="stat-label">Años de experiencia</div></div>
+                        <div class="stat-card"><div class="stat-number" data-count="500">500+</div><div class="stat-label">Eventos realizados</div></div>
+                        <div class="stat-card"><div class="stat-number" data-count="100">100+</div><div class="stat-label">Clientes satisfechos</div></div>
+                        <div class="stat-card"><div class="stat-number">4K</div><div class="stat-label">Calidad de video</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+        </section>
+        <!-- SERVICIOS -->
+        <section id="servicios" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Que ofrecemos</div>
+                    <h2 class="section-title">Nuestros Servicios</h2>
+                    <p class="section-subtitle">Cobertura integral para hacer de tu evento un recuerdo inolvidable</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-camera"></i></div>
+                        <h3>Fotografía Profesional</h3>
+                        <p>Sesión previa, ceremonia y recepción con equipo de última generación. Fotos impresas en alta calidad y galería digital completa.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-video"></i></div>
+                        <h3>Video Cinemático 4K</h3>
+                        <p>Película editada con música y títulos personalizados. Videoclip especial para proyectar en tu evento con la mejor calidad.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-helicopter"></i></div>
+                        <h3>Tomas con Dron 4K</h3>
+                        <p>Perspectivas aéreas espectaculares que capturan la magnitud de tu celebración desde ángulos únicos e impresionantes.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-ring"></i></div>
+                        <h3>Cobertura de Bodas</h3>
+                        <p>Desde los preparativos hasta el ultimo baile. Capturamos cada momento, cada lagrima de alegría y cada sonrisa.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-crown"></i></div>
+                        <h3>XV Años</h3>
+                        <p>Sesión previa, ceremonia religiosa y fiesta. Hacemos de tu transición a mujer un recuerdo mágico para toda la vida.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-globe"></i></div>
+                        <h3>Invitación Web</h3>
+                        <p>Invitación digital personalizada con confirmación de asistencia vía WhatsApp, mapa interactivo y toda la información del evento.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-music"></i></div>
+                        <h3>Música Personalizada</h3>
+                        <p>Creamos música original para tu evento en cualquier género. Perfecta para tu vals, pase de fotos, entrada o la edición de tu película.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PAQUETES -->
+        <section id="paquetes" class="packages">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Elige tu plan</div>
+                    <h2 class="section-title">Paquetes</h2>
+                    <p class="section-subtitle">Calidad a buen precio - Fotografía y video profesional</p>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card">
+                        <h3>Básico</h3>
+                        <div class="package-price"><a href="https://paquetes.invitados.org" target="_blank" rel="noopener" style="font-size:1rem;color:inherit;text-decoration:underline">Ver precio en línea</a></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 50 fotos impresas 5x7"</li>
+                            <li><i class="fas fa-check"></i> Película USB 4K (2 hrs)</li>
+                            <li><i class="fas fa-check"></i> Foto ampliada 40x50cm con marco</li>
+                            <li><i class="fas fa-check"></i> Caja impresa para USB y fotos</li>
+                            <li><i class="fas fa-check"></i> Sesión fotográfica</li>
+                            <li><i class="fas fa-check"></i> 1hr ceremonia + 4hrs fiesta</li>
+                            <li><i class="fas fa-check"></i> Todas las fotografías en digital</li>
+                        </ul>
+                        <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20el%20paquete%20BASICO" class="btn btn-outline">Cotizar</a>
+                    </div>
+                    <div class="package-card featured">
+                        <div class="package-badge">Más Popular</div>
+                        <h3>Completo</h3>
+                        <div class="package-price"><a href="https://paquetes.invitados.org" target="_blank" rel="noopener" style="font-size:1rem;color:inherit;text-decoration:underline">Ver precio en línea</a></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 100 fotos impresas 5x7"</li>
+                            <li><i class="fas fa-check"></i> Película USB editada y musicalizada</li>
+                            <li><i class="fas fa-check"></i> Videoclip para proyectar</li>
+                            <li><i class="fas fa-check"></i> Foto ampliada 50x60cm con marco</li>
+                            <li><i class="fas fa-check"></i> Sesión + misa + fiesta</li>
+                            <li><i class="fas fa-check"></i> 1hr ceremonia + 6hrs fiesta</li>
+                            <li><i class="fas fa-check"></i> Todas las fotografías en digital</li>
+                        </ul>
+                        <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20el%20paquete%20COMPLETO" class="btn btn-primary">Cotizar</a>
+                    </div>
+                    <div class="package-card">
+                        <h3>Premium</h3>
+                        <div class="package-price"><a href="https://paquetes.invitados.org" target="_blank" rel="noopener" style="font-size:1rem;color:inherit;text-decoration:underline">Ver precio en línea</a></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 200 fotos o fotolibro 30x60 de lujo</li>
+                            <li><i class="fas fa-check"></i> Película USB editada y musicalizada</li>
+                            <li><i class="fas fa-check"></i> Videoclip para proyectar</li>
+                            <li><i class="fas fa-check"></i> Foto ampliada 60x80cm con marco</li>
+                            <li><i class="fas fa-check"></i> Caja de madera para fotos</li>
+                            <li><i class="fas fa-check"></i> Sesión antes y día del evento</li>
+                            <li><i class="fas fa-check"></i> 1hr ceremonia + 8hrs fiesta</li>
+                            <li><i class="fas fa-check"></i> Todas las fotografías en digital</li>
+                        </ul>
+                        <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20el%20paquete%20PREMIUM" class="btn btn-outline">Cotizar</a>
+                    </div>
+                </div>
+                <div class="extras-section" style="margin-top: 60px; text-align: center;">
+                    <h3 style="color: #fff; font-size: 1.8rem; margin-bottom: 30px;">Servicios Adicionales</h3>
+                    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 30px 40px; text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;"><i class="fas fa-helicopter" style="color: var(--secondary);"></i></div>
+                            <h4 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Tomas con Dron 4K</h4>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--secondary);"></div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 30px 40px; text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;"><i class="fas fa-globe" style="color: var(--secondary);"></i></div>
+                            <h4 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Invitación Web Completa</h4>
+                            <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; max-width: 250px;">Página de invitados, logística, selección de fotos y contrato</p>
+                            <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20la%20invitacion%20web" style="color: var(--secondary); text-decoration: none; font-size: 0.9rem; margin-top: 15px; display: inline-block;">Cotizar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 30px 40px; text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;"><i class="fas fa-music" style="color: var(--secondary);"></i></div>
+                            <h4 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Música Personalizada</h4>
+                            <div style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; color:var(--secondary); margin:8px 0;"> <span style="font-size:1rem; font-weight:400; color:rgba(255,255,255,0.5);">MXN</span></div>
+                            <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; max-width: 250px;">Composición original para vals, pase de fotos o edición de película. Cualquier género.</p>
+                            <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20la%20musica%20personalizada%20para%20mi%20evento" style="color: var(--secondary); text-decoration: none; font-size: 0.9rem; margin-top: 15px; display: inline-block;">Cotizar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:50px;">
+                    <a href="https://studio.invitados.org" target="_blank" style="display:inline-block;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#d4af37;padding:14px 36px;border-radius:8px;font-family:'Cormorant Garamond',serif;font-size:16px;text-decoration:none;letter-spacing:1px;transition:all 0.3s;">Explorar Productos en 3D &#8594;</a>
+                </div>
+            </div>
+        </section>
+        <!-- VIDEOS -->
+        <section id="videos" class="videos">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Videos de XV Años</div>
+                    <h2 class="section-title">XV Años que filmamos</h2>
+                    <p class="section-subtitle">Cada quinceañera es única — capturamos toda la magia de tu gran día en 4K</p>
+                </div>
+                <div class="videos-grid">
+                    <div class="video-card" data-video="wSwprNCSmNk">
+                        <img width="1280" height="720" src="https://img.youtube.com/vi/wSwprNCSmNk/maxresdefault.jpg" alt="XV Evelin" loading="lazy">
+                        <div class="video-overlay">
+                            <div class="video-play"><i class="fas fa-play"></i></div>
+                            <div class="video-info">
+                                <h4>XV Evelin</h4>
+                                <span>2,180 vistas — XV Años</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card" data-video="lXbVOZpgm18">
+                        <img width="480" height="360" src="https://img.youtube.com/vi/lXbVOZpgm18/hqdefault.jpg" alt="3 Quinceaneras" loading="lazy">
+                        <div class="video-overlay">
+                            <div class="video-play"><i class="fas fa-play"></i></div>
+                            <div class="video-info">
+                                <h4>3 Quinceaneras</h4>
+                                <span>1,394 vistas — XV Años</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card" data-video="uL-Csdf5CEc">
+                        <img width="1280" height="720" src="https://img.youtube.com/vi/uL-Csdf5CEc/maxresdefault.jpg" alt="XV Abril" loading="lazy">
+                        <div class="video-overlay">
+                            <div class="video-play"><i class="fas fa-play"></i></div>
+                            <div class="video-info">
+                                <h4>XV Abril</h4>
+                                <span>1,148 vistas — XV Años</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card" data-video="jm4LMl5iXE4">
+                        <img width="1280" height="720" src="https://img.youtube.com/vi/jm4LMl5iXE4/maxresdefault.jpg" alt="XV Natalia" loading="lazy">
+                        <div class="video-overlay">
+                            <div class="video-play"><i class="fas fa-play"></i></div>
+                            <div class="video-info">
+                                <h4>XV Natalia</h4>
+                                <span>960 vistas — XV Años</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- VIDEO MODAL -->
+        <div class="video-modal" id="videoModal">
+            <div class="video-modal-close" id="closeVideoModal"><i class="fas fa-times"></i></div>
+            <div class="video-modal-content">
+                <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <!-- GALERIA -->
+        <section id="galeria" class="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Portafolio</div>
+                    <h2 class="section-title">Galería de Fotos</h2>
+                    <p class="section-subtitle">Momentos capturados con pasión y profesionalismo</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="images/foro7.webp" width="800" height="1066" alt="Quinceañera con vestido rosa en sesión de XV años en jardín — Foro 7, León" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto1.webp" width="800" height="1200" alt="Quinceañera con vestido azul en el Templo Expiatorio de León — Foro 7" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto2.webp" width="800" height="800" alt="Novios en su boda en León, Guanajuato — Foro 7 Producciones" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto3.jpg" width="1080" height="718" alt="Ceremonia - Foro 7 Producciones" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto4.jpg" width="1080" height="1349" alt="Fotografía profesional" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto5.jpg" width="1080" height="1080" alt="Evento especial" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto6.jpg" width="1080" height="1080" alt="Recepción" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto7.jpg" width="1080" height="1440" alt="Fiesta" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                    <div class="gallery-item"><img src="images/foto8.jpg" width="1080" height="1296" alt="Momentos especiales" loading="lazy"><i class="fas fa-expand gallery-zoom"></i></div>
+                </div>
+            </div>
+        </section>
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox">
+            <div class="lightbox-close"><i class="fas fa-times"></i></div>
+            <div class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></div>
+            <img src="" alt="Lightbox" id="lightboxImg">
+            <div class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <!-- EVENTOS -->
+        <section id="eventos" class="events">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Invitaciones</div>
+                    <h2 class="section-title">Eventos Recientes</h2>
+                    <p class="section-subtitle">Explora las invitaciones digitales de nuestros clientes</p>
+                </div>
+                <div class="events-filter">
+                    <button class="filter-btn active" data-filter="xv">XV Años</button>
+                </div>
+                <div class="events-grid" id="eventsGrid"></div>
+            </div>
+        </section>
+        <!-- TESTIMONIOS -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Opiniones</div>
+                    <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+                </div>
+                <div class="testimonials-slider">
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">"Excelentes en su trabajo. Capturaron cada momento de nuestra boda de manera perfecta. Ampliamente recomendables."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                            <div class="testimonial-info">
+                                <h4>Dario Silvestre Ojeda</h4>
+                                <span>Boda 2024</span>
+                                <div class="testimonial-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- REFERIDOS -->
+        <section id="referidos" style="background:linear-gradient(135deg,#0f0f1a 0%,#1a1a2e 60%,#16213e 100%); padding:80px 0;">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Programa de referidos</div>
+                    <h2 class="section-title" style="color:#fff;">Recomiéndanos y <span style="color:var(--secondary);">Gana</span></h2>
+                    <p class="section-subtitle" style="color:rgba(255,255,255,0.7);">Por cada cliente que nos recomiendes y concrete su evento, tú recibes un regalo</p>
+                </div>
 
-    <div id="shared-footer"></div>
+                <div style="max-width:860px; margin:0 auto;">
 
-    <script src="shared-layout.js"></script>
+                    <!-- Recompensa -->
+                    <div style="background:rgba(212,175,55,0.08); border:2px solid var(--secondary); border-radius:18px; padding:36px; text-align:center; margin-bottom:40px;">
+                        <div style="font-size:48px; margin-bottom:12px;">🎁</div>
+                        <div style="font-size:14px; color:rgba(255,255,255,0.6); letter-spacing:3px; text-transform:uppercase; margin-bottom:8px;">Tu recompensa</div>
+                        <div style="display:flex; justify-content:center; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:16px;">
+                            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(212,175,55,0.3); border-radius:12px; padding:16px 28px;">
+                                <div style="font-size:22px; font-weight:900; color:var(--secondary);">Sesión de retratos</div>
+                                <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;"></div>
+                            </div>
+                            <div style="color:rgba(255,255,255,0.4); font-size:20px; font-weight:300;">ó</div>
+                            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(212,175,55,0.3); border-radius:12px; padding:16px 28px;">
+                                <div style="font-size:22px; font-weight:900; color:var(--secondary);">descuento especial</div>
+                                <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">en tu próxima contratación</div>
+                            </div>
+                        </div>
+                        <p style="color:rgba(255,255,255,0.55); font-size:13px;">Válido por cada referido que concrete su evento con nosotros. Sin límite de referidos.</p>
+                    </div>
+
+                    <!-- Pasos -->
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:40px;">
+                        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.15); border-radius:14px; padding:24px; text-align:center;">
+                            <div style="width:48px; height:48px; border-radius:50%; background:var(--secondary); color:#1a1a2e; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">1</div>
+                            <div style="font-weight:700; color:#fff; margin-bottom:8px;">Recomiéndanos</div>
+                            <p style="font-size:13px; color:rgba(255,255,255,0.55);">Comparte nuestro número o sitio web con un familiar, amigo o conocido que tenga un evento próximo.</p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.15); border-radius:14px; padding:24px; text-align:center;">
+                            <div style="width:48px; height:48px; border-radius:50%; background:var(--secondary); color:#1a1a2e; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">2</div>
+                            <div style="font-weight:700; color:#fff; margin-bottom:8px;">Ellos nos contratan</div>
+                            <p style="font-size:13px; color:rgba(255,255,255,0.55);">Tu referido contacta y reserva con Foro 7 Producciones. Solo debe mencionar tu nombre al contactarnos.</p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.15); border-radius:14px; padding:24px; text-align:center;">
+                            <div style="width:48px; height:48px; border-radius:50%; background:var(--secondary); color:#1a1a2e; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">3</div>
+                            <div style="font-weight:700; color:#fff; margin-bottom:8px;">Tú recibes tu regalo</div>
+                            <p style="font-size:13px; color:rgba(255,255,255,0.55);">Una vez que el evento se realice, te contactamos para coordinar tu sesión de retratos o aplicar tu descuento.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje listo para compartir -->
+                    <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.2); border-radius:14px; padding:24px; margin-bottom:30px;">
+                        <div style="font-size:13px; color:var(--secondary); letter-spacing:2px; font-weight:700; margin-bottom:12px;">📋 MENSAJE LISTO PARA COMPARTIR</div>
+                        <div id="msgReferido" style="background:rgba(0,0,0,0.3); border-radius:10px; padding:16px; font-size:13px; color:rgba(255,255,255,0.8); line-height:1.7; font-style:italic;">
+                            "Te recomiendo a Foro 7 Producciones para tu evento 📸🎬 — llevan más de 15 años en León, hacen fotos, video 4K, drone y hasta invitaciones web. El trabajo es increíble. Escríbeles por WhatsApp: wa.me/5214779203776"
+                        </div>
+                        <button onclick="copiarMensaje()" style="margin-top:12px; background:transparent; border:1px solid rgba(212,175,55,0.4); color:var(--secondary); padding:8px 20px; border-radius:8px; font-size:13px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.background='rgba(212,175,55,0.1)'" onmouseout="this.style.background='transparent'">
+                            <i class="fas fa-copy"></i> Copiar mensaje
+                        </button>
+                        <span id="copiadoMsg" style="display:none; margin-left:12px; font-size:13px; color:#27ae60;">¡Copiado!</span>
+                    </div>
+
+                    <!-- CTA -->
+                    <div style="text-align:center;">
+                        <a href="https://wa.me/5214779203776?text=Hola%2C%20quiero%20participar%20en%20el%20programa%20de%20referidos%20de%20Foro%207%20Producciones" target="_blank" class="btn btn-primary" style="font-size:16px; padding:16px 40px;">
+                            <i class="fab fa-whatsapp"></i> Quiero participar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+        function copiarMensaje() {
+            const texto = document.getElementById('msgReferido').innerText.replace(/"/g, '');
+            navigator.clipboard.writeText(texto).then(() => {
+                const msg = document.getElementById('copiadoMsg');
+                msg.style.display = 'inline';
+                setTimeout(() => msg.style.display = 'none', 2500);
+            });
+        }
+        </script>
+        <!-- CONTACTO -->
+        <section id="contacto" class="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Hablemos de tu evento</h3>
+                        <p>Estamos listos para crear recuerdos que duraran para siempre. Contáctanos y recibe una cotización personalizada sin compromiso.</p>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div class="contact-item-text"><h4>WhatsApp</h4><span><a href="https://wa.me/5214779203776">477 920 3776</a></span></div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-item-text"><h4>Email</h4><span><a href="mailto:foro7.producciones@hotmail.com">foro7.producciones@hotmail.com</a></span></div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-item-text"><h4>Dirección</h4><span>Padilla 112, Cumbres de Arbide, León, Gto.</span></div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-credit-card"></i>
+                            <div class="contact-item-text"><h4>Apartado de fecha</h4><span>Te enviamos los datos de pago por WhatsApp al apartar tu fecha</span></div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/Foro7Prod/" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.youtube.com/@Foro7" class="social-link" target="_blank"><i class="fab fa-youtube"></i></a>
+                            <a href="https://x.com/ForoVideo" class="social-link" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.linkedin.com/in/foro-7-producciones-aa40a647/" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group"><label>Nombre</label><input type="text" id="nombre" required></div>
+                                <div class="form-group"><label>Teléfono</label><input type="tel" id="telefono" required></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Tipo de Evento</label>
+                                    <select id="servicio" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="Boda">Boda</option>
+                                        <option value="XV Anos" selected>XV Años</option>
+                                        <option value="Primera Comunion">Primera Comunión</option>
+                                        <option value="Otro">Otro evento</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label>Fecha del Evento</label><input type="date" id="fecha"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Mensaje</label>
+                                <textarea id="mensaje" rows="4" placeholder="Cuéntanos sobre tu evento..."></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Foro <span>7</span></h3>
+                    <p>Más de 15 años capturando momentos inolvidables en León, Guanajuato. Porque los recuerdos son para siempre.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#servicios">Fotografía</a></li>
+                        <li><a href="#servicios">Video 4K</a></li>
+                        <li><a href="#servicios">Dron</a></li>
+                        <li><a href="#servicios">Invitaciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>P&aacute;ginas</h4>
+                    <ul>
+                        <li><a href="bodas.html">Bodas</a></li>
+                        <li><a href="xv-anos.html">XV A&ntilde;os</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="corporativo.html">Corporativo</a></li>
+                        <li><a href="redes.html">Redes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>S&iacute;guenos</h4>
+                    <ul>
+                        <li><a href="https://www.instagram.com/foro7/" target="_blank" rel="noopener"><i class="fab fa-instagram" style="width:16px;"></i> Instagram</a></li>
+                        <li><a href="https://www.tiktok.com/@forosietefotograf" target="_blank" rel="noopener"><i class="fab fa-tiktok" style="width:16px;"></i> TikTok</a></li>
+                        <li><a href="https://www.facebook.com/Foro7Prod/" target="_blank" rel="noopener"><i class="fab fa-facebook-f" style="width:16px;"></i> Facebook</a></li>
+                        <li><a href="https://www.youtube.com/@Foro7" target="_blank" rel="noopener"><i class="fab fa-youtube" style="width:16px;"></i> YouTube</a></li>
+                        <li><a href="https://vimeo.com/produccionesforo7" target="_blank" rel="noopener"><i class="fab fa-vimeo-v" style="width:16px;"></i> Vimeo</a></li>
+                        <li><a href="https://wa.me/5214779203776" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="width:16px;"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Foro 7 Producciones. León, Guanajuato, México.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20informacion" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chatea con nosotros</span>
+    </a>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1000); });
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+        document.querySelectorAll('a, button, .video-card, .gallery-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+        // Navbar scroll
+        window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        // Smooth scroll (for anchor links only)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href.length <= 1) return;
+                const target = document.querySelector(href);
+                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); hamburger.classList.remove('active'); navMenu.classList.remove('active'); }
+            });
+        });
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number[data-count]');
+        const cObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.dataset.count;
+                    let count = 0; const increment = target / 50;
+                    const updateCount = () => { if (count < target) { count += increment; entry.target.textContent = Math.ceil(count) + '+'; requestAnimationFrame(updateCount); } else { entry.target.textContent = target + '+'; } };
+                    updateCount(); cObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => cObserver.observe(c));
+        
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        let currentIndex = 0;
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentIndex = index;
+                lightboxImg.src = item.querySelector('img').src;
+                lightbox.classList.add('active');
+            });
+        });
+        const lbClose = document.querySelector('.lightbox-close');
+        if(lbClose) lbClose.addEventListener('click', () => lightbox.classList.remove('active'));
+        const lbPrev = document.querySelector('.lightbox-prev');
+        if(lbPrev) lbPrev.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+            lightboxImg.src = galleryItems[currentIndex].querySelector('img').src;
+        });
+        const lbNext = document.querySelector('.lightbox-next');
+        if(lbNext) lbNext.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % galleryItems.length;
+            lightboxImg.src = galleryItems[currentIndex].querySelector('img').src;
+        });
+        document.addEventListener('keydown', e => {
+            if (!lightbox || !lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') lightbox.classList.remove('active');
+            if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
+            if (e.key === 'ArrowRight' && lbNext) lbNext.click();
+        });
+        
+        const eventosData = [
+            { nombre: "Bernardo & Fatima", tipo: "boda", fecha: "2026-01-24", url: "https://boda-bernardo-fatima.invitados.org" },
+            { nombre: "Alejandro & Mayra", tipo: "boda", fecha: "2025-12-13", url: "https://boda-alejandro-mayra.invitados.org" },
+            { nombre: "Juan Manuel & Luz", tipo: "boda", fecha: "2025-11-22", url: "https://boda-juan-manuel-luz-mariana.invitados.org" },
+            { nombre: "Itzel & Javier", tipo: "boda", fecha: "2025-12-13", url: "https://boda-itzel-javier.invitados.org" },
+            { nombre: "Jadelik", tipo: "xv", fecha: "2025-11-16", url: "https://jade.invitados.org" },
+            { nombre: "Geraldine", tipo: "xv", fecha: "2025-12-31", url: "https://xv-geraldine.invitados.org" },
+            { nombre: "Alexa & Esmeralda", tipo: "xv", fecha: "2025-11-15", url: "https://alexa-esmeralda.invitados.org" },
+            { nombre: "Natalia Estevez", tipo: "xv", fecha: "2025-12-06", url: "https://natalia-estevez.invitados.org" },
+            { nombre: "Ainhoa Alejandra", tipo: "xv", fecha: "2025-12-20", url: "https://xv-ainhoa-alejandra.invitados.org" },
+            { nombre: "Ariadna Carolina", tipo: "xv", fecha: "2025-12-21", url: "https://xv-ariadna.invitados.org" },
+            { nombre: "Flor Isabel", tipo: "xv", fecha: "2026-02-07", url: "https://xv-flor-isabel.invitados.org" },
+            { nombre: "Camila Espinoza", tipo: "xv", fecha: "2026-01-10", url: "https://xv-camila.invitados.org" }
+        ];
+        function formatDate(d){return new Date(d).toLocaleDateString('es-MX',{year:'numeric',month:'short',day:'numeric'});}
+        function renderEvents(filter='xv'){
+            const grid=document.getElementById('eventsGrid');
+            if(!grid)return;
+            let filtered=filter==='all'?eventosData:eventosData.filter(e=>e.tipo===filter);
+            filtered.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+            grid.innerHTML=filtered.map(e=>`
+                <div class="event-card">
+                    <div class="event-header ${e.tipo}">
+                        <div class="event-type">${e.tipo==='boda'?'Boda':'XV Anos'}</div>
+                        <div class="event-name">${e.nombre}</div>
+                        <div class="event-date"><i class="fas fa-calendar"></i> ${formatDate(e.fecha)}</div>
+                    </div>
+                    <div class="event-body">
+                        <a href="${e.url}" target="_blank" class="event-btn"><i class="fas fa-external-link-alt"></i> Ver Invitacion</a>
+                        <a href="${e.url}/selector.html" target="_blank" class="event-btn" style="margin-top:10px;background:var(--secondary);color:var(--primary);"><i class="fas fa-images"></i> Selector de Fotos</a>
+                    </div>
+                </div>`).join('');
+        }
+        document.querySelectorAll('.filter-btn').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+                btn.classList.add('active');
+                renderEvents(btn.dataset.filter);
+            });
+        });
+        document.addEventListener('DOMContentLoaded',()=>renderEvents('xv'));
+        
+        const contactForm = document.getElementById('contactForm');
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre').value;
+                const telefono = document.getElementById('telefono').value;
+                const servicio = document.getElementById('servicio').value;
+                const fechaEl = document.getElementById('fecha');
+                const fecha = fechaEl ? fechaEl.value : '';
+                const mensaje = document.getElementById('mensaje').value;
+                let text = `Hola! Soy ${nombre}.\nTelefono: ${telefono}\nEvento: ${servicio}`;
+                if (fecha) text += `\nFecha: ${fecha}`;
+                if (mensaje) text += `\nMensaje: ${mensaje}`;
+                window.open(`https://wa.me/5214779203776?text=${encodeURIComponent(text)}`, '_blank');
+            });
+        }
+        
+        const videoCards = document.querySelectorAll('.video-card');
+        const videoModal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        videoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const videoId = card.dataset.video;
+                videoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                videoModal.classList.add('active');
+            });
+        });
+        if(closeVideoModal) closeVideoModal.addEventListener('click', () => { videoModal.classList.remove('active'); videoFrame.src = ''; });
+        if(videoModal) videoModal.addEventListener('click', e => { if(e.target === videoModal){ videoModal.classList.remove('active'); videoFrame.src = ''; } });
+    </script>
+
+    <!-- Anime.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+        <!-- Anime.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script>
+        // ========== ANIMACIONES 3D COMPLETAS CON ANIME.JS ==========
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // === MOUSE GLOW FOLLOWER ===
+            const glow = document.createElement('div');
+            glow.className = 'section-glow';
+            document.body.appendChild(glow);
+
+            document.addEventListener('mousemove', (e) => {
+                anime({
+                    targets: glow,
+                    left: e.clientX + 'px',
+                    top: e.clientY + 'px',
+                    duration: 500,
+                    easing: 'easeOutQuad'
+                });
+            });
+
+            // === CREAR PARTICULAS FLOTANTES ===
+            const particlesContainer = document.getElementById('particles');
+            if (particlesContainer) {
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.width = (Math.random() * 4 + 2) + 'px';
+                    particle.style.height = particle.style.width;
+                    particlesContainer.appendChild(particle);
+                }
+
+                anime({
+                    targets: '.particle',
+                    translateY: () => anime.random(-100, 100),
+                    translateX: () => anime.random(-50, 50),
+                    opacity: [0, () => anime.random(0.3, 0.8), 0],
+                    scale: [0, 1, 0],
+                    duration: () => anime.random(3000, 6000),
+                    delay: () => anime.random(0, 3000),
+                    loop: true,
+                    easing: 'easeInOutSine'
+                });
+            }
+
+            // === CREAR LINEAS DECORATIVAS ===
+            const linesContainer = document.getElementById('heroLines');
+            if (linesContainer) {
+                for (let i = 0; i < 5; i++) {
+                    const line = document.createElement('div');
+                    line.className = 'hero-line';
+                    line.style.top = (20 + i * 15) + '%';
+                    line.style.left = '-200px';
+                    linesContainer.appendChild(line);
+                }
+
+                anime({
+                    targets: '.hero-line',
+                    translateX: ['0vw', '120vw'],
+                    opacity: [0, 0.5, 0],
+                    duration: 4000,
+                    delay: anime.stagger(800),
+                    loop: true,
+                    easing: 'linear'
+                });
+            }
+
+            // === PREPARAR TEXTO HERO ===
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                const html = heroTitle.innerHTML;
+                // Cada palabra va en un bloque que no se corta; dentro, letra por letra para la animación
+                heroTitle.innerHTML = html.replace(/(<[^>]+>)|([^\s<]+)/g, (match, tag, word) => {
+                    if (tag) return tag;
+                    return '<span style="display:inline-block;white-space:nowrap">' + word.replace(/./g, c => `<span class="char">${c}</span>`) + '</span>';
+                });
+            }
+
+            // === TIMELINE HERO ===
+            const heroTimeline = anime.timeline({ easing: 'easeOutExpo' });
+
+            heroTimeline
+                .add({
+                    targets: '.hero-tag',
+                    translateX: [-80, 0],
+                    translateZ: [100, 0],
+                    rotateY: [-15, 0],
+                    opacity: [0, 1],
+                    duration: 1000,
+                    easing: 'easeOutBack'
+                }, 400)
+                .add({
+                    targets: '.hero h1 .char',
+                    translateY: [100, 0],
+                    translateZ: [300, 0],
+                    rotateX: [-90, 0],
+                    opacity: [0, 1],
+                    duration: 1400,
+                    delay: anime.stagger(30, {from: 'center'}),
+                    complete: () => heroTitle?.classList.add('glow')
+                }, 600)
+                .add({
+                    targets: '.hero-description',
+                    translateY: [60, 0],
+                    opacity: [0, 1],
+                    filter: ['blur(10px)', 'blur(0px)'],
+                    duration: 1200
+                }, 1400)
+                .add({
+                    targets: '.hero-buttons .btn',
+                    translateY: [80, 0],
+                    rotateX: [-45, 0],
+                    opacity: [0, 1],
+                    scale: [0.5, 1],
+                    delay: anime.stagger(200),
+                    duration: 1000,
+                    easing: 'easeOutElastic(1, .5)'
+                }, 1800)
+                .add({
+                    targets: '.hero-badge',
+                    scale: [0, 1],
+                    rotate: [180, 0],
+                    opacity: [0, 1],
+                    duration: 1200,
+                    easing: 'easeOutElastic(1, .6)'
+                }, 2000)
+                .add({
+                    targets: '.stat-card',
+                    translateY: [150, 0],
+                    rotateY: [90, 0],
+                    rotateX: [45, 0],
+                    opacity: [0, 1],
+                    delay: anime.stagger(150, {grid: [2, 2], from: 'center'}),
+                    duration: 1400
+                }, 1600);
+
+            // Badge flotando
+            anime({
+                targets: '.hero-badge',
+                translateY: [-15, 15],
+                rotate: [-5, 5],
+                duration: 3000,
+                direction: 'alternate',
+                loop: true,
+                easing: 'easeInOutSine',
+                delay: 3200
+            });
+
+            // Contadores
+            setTimeout(() => {
+                document.querySelectorAll('.stat-number[data-count]').forEach(el => {
+                    const target = parseInt(el.getAttribute('data-count'));
+                    const obj = { value: 0 };
+                    anime({
+                        targets: obj,
+                        value: target,
+                        round: 1,
+                        duration: 2000,
+                        easing: 'easeOutExpo',
+                        update: () => el.textContent = Math.round(obj.value) + '+'
+                    });
+                });
+            }, 2800);
+
+            // Scroll indicator
+            anime({
+                targets: '.scroll-indicator',
+                translateY: [0, 20],
+                opacity: [0.4, 1],
+                direction: 'alternate',
+                loop: true,
+                duration: 1500,
+                easing: 'easeInOutQuad',
+                delay: 3500
+            });
+
+            // === INTERSECTION OBSERVER PARA SCROLL ANIMATIONS ===
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                        entry.target.classList.add('animated');
+                        animateSection(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las secciones
+            document.querySelectorAll('section:not(.hero)').forEach(section => {
+                scrollObserver.observe(section);
+            });
+
+            // === FUNCION PARA ANIMAR CADA SECCION ===
+            function animateSection(section) {
+                const sectionClass = section.className.split(' ')[0];
+
+                // Animar header de seccion
+                const header = section.querySelector('.section-header');
+                if (header) {
+                    anime.timeline({ easing: 'easeOutExpo' })
+                        .add({
+                            targets: header.querySelector('.section-tag'),
+                            translateX: [-50, 0],
+                            opacity: [0, 1],
+                            duration: 800
+                        })
+                        .add({
+                            targets: header.querySelector('.section-title'),
+                            translateY: [60, 0],
+                            opacity: [0, 1],
+                            duration: 1000
+                        }, '-=600')
+                        .add({
+                            targets: header.querySelector('.section-subtitle'),
+                            translateY: [40, 0],
+                            opacity: [0, 1],
+                            duration: 800
+                        }, '-=700');
+                }
+
+                // Animaciones especificas por seccion
+                switch(sectionClass) {
+                    case 'services':
+                        anime({
+                            targets: section.querySelectorAll('.service-card'),
+                            translateY: [100, 0],
+                            rotateX: [15, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(100, {grid: [3, 2], from: 'first'}),
+                            duration: 1200,
+                            easing: 'easeOutElastic(1, .6)'
+                        });
+                        break;
+
+                    case 'packages':
+                        anime({
+                            targets: section.querySelectorAll('.package-card'),
+                            translateZ: [-200, 0],
+                            rotateY: [25, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(200),
+                            duration: 1400,
+                            easing: 'easeOutExpo'
+                        });
+                        // Efecto especial para el featured
+                        setTimeout(() => {
+                            anime({
+                                targets: section.querySelector('.package-card.featured'),
+                                scale: [1, 1.05],
+                                boxShadow: ['0 0 0 rgba(212,175,55,0)', '0 30px 60px rgba(212,175,55,0.3)'],
+                                duration: 800,
+                                easing: 'easeOutBack'
+                            });
+                        }, 800);
+                        break;
+
+                    case 'videos':
+                        anime({
+                            targets: section.querySelectorAll('.video-card'),
+                            scale: [0.8, 1],
+                            rotateY: [-15, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(150, {grid: [3, 2], from: 'center'}),
+                            duration: 1200,
+                            easing: 'easeOutExpo'
+                        });
+                        break;
+
+                    case 'gallery':
+                        anime({
+                            targets: section.querySelectorAll('.gallery-item'),
+                            scale: [0.7, 1],
+                            translateZ: [-100, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(80, {grid: [4, 2], from: 'center'}),
+                            duration: 1000,
+                            easing: 'easeOutBack'
+                        });
+                        break;
+
+                    case 'events':
+                        anime({
+                            targets: section.querySelectorAll('.filter-btn'),
+                            translateY: [-30, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(100),
+                            duration: 600,
+                            easing: 'easeOutBack'
+                        });
+                        anime({
+                            targets: section.querySelectorAll('.event-card'),
+                            translateY: [80, 0],
+                            rotateX: [10, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(100),
+                            duration: 1000,
+                            easing: 'easeOutExpo'
+                        });
+                        break;
+
+                    case 'testimonials':
+                        anime({
+                            targets: section.querySelectorAll('.testimonial-card'),
+                            translateX: [-100, 0],
+                            rotateY: [-20, 0],
+                            opacity: [0, 1],
+                            duration: 1200,
+                            easing: 'easeOutExpo'
+                        });
+                        // Animar estrellas
+                        setTimeout(() => {
+                            anime({
+                                targets: section.querySelectorAll('.testimonial-stars i'),
+                                scale: [0, 1],
+                                rotate: [180, 0],
+                                delay: anime.stagger(100),
+                                duration: 600,
+                                easing: 'easeOutBack'
+                            });
+                        }, 800);
+                        break;
+
+                    case 'contact':
+                        anime({
+                            targets: section.querySelector('.contact-info'),
+                            translateX: [-100, 0],
+                            rotateY: [-10, 0],
+                            opacity: [0, 1],
+                            duration: 1200,
+                            easing: 'easeOutExpo'
+                        });
+                        anime({
+                            targets: section.querySelector('.contact-form'),
+                            translateX: [100, 0],
+                            rotateY: [10, 0],
+                            opacity: [0, 1],
+                            duration: 1200,
+                            delay: 200,
+                            easing: 'easeOutExpo'
+                        });
+                        anime({
+                            targets: section.querySelectorAll('.contact-item'),
+                            translateX: [-50, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(150, {start: 400}),
+                            duration: 800,
+                            easing: 'easeOutBack'
+                        });
+                        break;
+                }
+            }
+
+            // === EFECTOS 3D TILT EN CARDS ===
+            function addTiltEffect(selector, intensity = 10) {
+                document.querySelectorAll(selector).forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        const rotateX = (y - centerY) / intensity;
+                        const rotateY = (centerX - x) / intensity;
+
+                        anime({
+                            targets: card,
+                            rotateX: rotateX,
+                            rotateY: rotateY,
+                            scale: 1.05,
+                            boxShadow: '0 30px 60px rgba(0,0,0,0.3)',
+                            duration: 100,
+                            easing: 'linear'
+                        });
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        anime({
+                            targets: card,
+                            rotateX: 0,
+                            rotateY: 0,
+                            scale: 1,
+                            boxShadow: '0 0 0 rgba(0,0,0,0)',
+                            duration: 600,
+                            easing: 'easeOutElastic(1, .5)'
+                        });
+                    });
+                });
+            }
+
+            // Aplicar tilt a diferentes cards
+            addTiltEffect('.stat-card', 8);
+            addTiltEffect('.service-card', 12);
+            addTiltEffect('.package-card', 10);
+            addTiltEffect('.video-card', 15);
+            addTiltEffect('.gallery-item', 20);
+            addTiltEffect('.testimonial-card', 12);
+
+            // === PARALLAX EN HERO ===
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.addEventListener('mousemove', (e) => {
+                    const { clientX, clientY } = e;
+                    const { innerWidth, innerHeight } = window;
+                    const moveX = (clientX - innerWidth / 2) / innerWidth;
+                    const moveY = (clientY - innerHeight / 2) / innerHeight;
+
+                    anime({
+                        targets: '.hero-bg',
+                        translateX: moveX * 50,
+                        translateY: moveY * 50,
+                        duration: 1000,
+                        easing: 'easeOutQuad'
+                    });
+
+                    anime({
+                        targets: '.hero-text',
+                        translateX: moveX * -20,
+                        translateY: moveY * -20,
+                        duration: 1000,
+                        easing: 'easeOutQuad'
+                    });
+
+                    anime({
+                        targets: '.hero-visual',
+                        translateX: moveX * 30,
+                        translateY: moveY * 30,
+                        duration: 1000,
+                        easing: 'easeOutQuad'
+                    });
+                });
+            }
+
+            // === EFECTO MAGNETICO EN BOTONES ===
+            document.querySelectorAll('.btn-primary').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    anime({
+                        targets: btn,
+                        translateX: x * 0.3,
+                        translateY: y * 0.3,
+                        duration: 200,
+                        easing: 'easeOutQuad'
+                    });
+                });
+
+                btn.addEventListener('mouseleave', () => {
+                    anime({
+                        targets: btn,
+                        translateX: 0,
+                        translateY: 0,
+                        duration: 600,
+                        easing: 'easeOutElastic(1, .3)'
+                    });
+                });
+            });
+
+            // === VIDEO CARDS HOVER EFECTO ===
+            document.querySelectorAll('.video-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    anime({
+                        targets: card.querySelector('.video-play'),
+                        scale: [1, 1.3],
+                        rotate: [0, 360],
+                        duration: 600,
+                        easing: 'easeOutBack'
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    anime({
+                        targets: card.querySelector('.video-play'),
+                        scale: 1,
+                        rotate: 0,
+                        duration: 400,
+                        easing: 'easeOutQuad'
+                    });
+                });
+            });
+
+            // === GALLERY HOVER EFECTO ===
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    anime({
+                        targets: item.querySelector('.gallery-zoom'),
+                        scale: [0.5, 1.2],
+                        rotate: [0, 90],
+                        opacity: [0, 1],
+                        duration: 400,
+                        easing: 'easeOutBack'
+                    });
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    anime({
+                        targets: item.querySelector('.gallery-zoom'),
+                        scale: 0.5,
+                        rotate: 0,
+                        opacity: 0,
+                        duration: 300,
+                        easing: 'easeOutQuad'
+                    });
+                });
+            });
+
+            // === SERVICE ICON HOVER ===
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    anime({
+                        targets: card.querySelector('.service-icon'),
+                        rotateY: 360,
+                        scale: 1.2,
+                        duration: 800,
+                        easing: 'easeOutElastic(1, .5)'
+                    });
+                    anime({
+                        targets: card.querySelector('.service-icon i'),
+                        color: '#fff',
+                        duration: 300
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    anime({
+                        targets: card.querySelector('.service-icon'),
+                        rotateY: 0,
+                        scale: 1,
+                        duration: 600,
+                        easing: 'easeOutQuad'
+                    });
+                    anime({
+                        targets: card.querySelector('.service-icon i'),
+                        color: '#d4af37',
+                        duration: 300
+                    });
+                });
+            });
+
+            // === FILTER BUTTONS ANIMATION ===
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Animate clicked button
+                    anime({
+                        targets: btn,
+                        scale: [1, 0.9, 1.1, 1],
+                        duration: 400,
+                        easing: 'easeInOutQuad'
+                    });
+
+                    // Re-animate visible event cards
+                    setTimeout(() => {
+                        anime({
+                            targets: '.event-card:not([style*="display: none"])',
+                            translateY: [30, 0],
+                            opacity: [0, 1],
+                            delay: anime.stagger(80),
+                            duration: 600,
+                            easing: 'easeOutBack'
+                        });
+                    }, 100);
+                });
+            });
+
+            // === CONTACT FORM INPUT FOCUS ===
+            document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea').forEach(input => {
+                input.addEventListener('focus', () => {
+                    anime({
+                        targets: input,
+                        scale: 1.02,
+                        borderColor: '#d4af37',
+                        duration: 300,
+                        easing: 'easeOutQuad'
+                    });
+                });
+
+                input.addEventListener('blur', () => {
+                    anime({
+                        targets: input,
+                        scale: 1,
+                        borderColor: 'rgba(255,255,255,0.2)',
+                        duration: 300,
+                        easing: 'easeOutQuad'
+                    });
+                });
+            });
+
+            // === NAVBAR SCROLL ANIMATION ===
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                const currentScroll = window.pageYOffset;
+
+                if (currentScroll > 100) {
+                    if (currentScroll > lastScroll) {
+                        // Scrolling down
+                        anime({
+                            targets: navbar,
+                            translateY: -100,
+                            duration: 300,
+                            easing: 'easeOutQuad'
+                        });
+                    } else {
+                        // Scrolling up
+                        anime({
+                            targets: navbar,
+                            translateY: 0,
+                            duration: 300,
+                            easing: 'easeOutQuad'
+                        });
+                    }
+                } else {
+                    anime({
+                        targets: navbar,
+                        translateY: 0,
+                        duration: 300,
+                        easing: 'easeOutQuad'
+                    });
+                }
+                lastScroll = currentScroll;
+            });
+
+            // === SMOOTH SCROLL CON ANIMACION ===
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        // Flash effect on target section
+                        setTimeout(() => {
+                            anime({
+                                targets: target,
+                                backgroundColor: ['rgba(212,175,55,0.1)', 'rgba(212,175,55,0)'],
+                                duration: 1000,
+                                easing: 'easeOutQuad'
+                            });
+                        }, 500);
+                    }
+                });
+            });
+
+            // === MUSIC PLAYER CONTROL ===
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            const musicTooltip = musicToggle.querySelector('.music-tooltip');
+
+            let isPlaying = false;
+
+            // Intentar autoplay despues de interaccion del usuario
+            let hasInteracted = false;
+
+            function tryAutoplay() {
+                if (!hasInteracted) {
+                    hasInteracted = true;
+                    bgMusic.volume = 0.5;
+                    bgMusic.play().then(() => {
+                        isPlaying = true;
+                        musicToggle.classList.remove('paused');
+                        musicTooltip.textContent = 'Pausar musica';
+
+                        // Animacion de entrada del boton
+                        anime({
+                            targets: musicToggle,
+                            scale: [0, 1],
+                            rotate: [180, 0],
+                            duration: 800,
+                            easing: 'easeOutElastic(1, .5)'
+                        });
+                    }).catch(() => {
+                        // Autoplay bloqueado, esperar click
+                        console.log('Autoplay blocked, waiting for user interaction');
+                    });
+                }
+            }
+
+            // Escuchar primera interaccion
+
+            // Toggle musica
+            musicToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                if (isPlaying) {
+                    bgMusic.pause();
+                    isPlaying = false;
+                    musicToggle.classList.add('paused');
+                    musicTooltip.textContent = 'Reproducir musica';
+
+                    anime({
+                        targets: musicToggle,
+                        scale: [1, 0.9, 1],
+                        duration: 300,
+                        easing: 'easeInOutQuad'
+                    });
+                } else {
+                    bgMusic.play();
+                    isPlaying = true;
+                    musicToggle.classList.remove('paused');
+                    musicTooltip.textContent = 'Pausar musica';
+
+                    anime({
+                        targets: musicToggle,
+                        scale: [1, 1.2, 1],
+                        rotate: [0, 10, 0],
+                        duration: 500,
+                        easing: 'easeOutElastic(1, .5)'
+                    });
+                }
+            });
+
+            // Hover effect con Anime.js
+            musicToggle.addEventListener('mouseenter', () => {
+                anime({
+                    targets: musicToggle,
+                    scale: 1.15,
+                    duration: 300,
+                    easing: 'easeOutBack'
+                });
+            });
+
+            musicToggle.addEventListener('mouseleave', () => {
+                anime({
+                    targets: musicToggle,
+                    scale: 1,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+
+            // Animacion inicial del boton
+            anime({
+                targets: musicToggle,
+                translateY: [100, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                delay: 2000,
+                easing: 'easeOutElastic(1, .6)'
+            });
+
+        });
+    </script>
+
+    
+<!-- ══ CHATBOT FORO 7 ══════════════════════════════════════════ -->
+<style>
+/* Oculta el chatbot genérico de la plataforma */
+button:has(.fa-comment-alt),a:has(.fa-comment-alt),div:has(>.fa-comment-alt){display:none!important;}
+#f7cb-btn{position:fixed;bottom:100px;right:30px;z-index:9998;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#b8860b,#d4af37);border:none;cursor:pointer;box-shadow:0 4px 18px rgba(212,175,55,0.5);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s;}
+#f7cb-btn:hover{transform:scale(1.1);}
+#f7cb-win{position:fixed;bottom:166px;right:30px;z-index:9999;width:340px;max-height:520px;border-radius:16px;background:#1a1a2e;border:1px solid rgba(212,175,55,0.3);box-shadow:0 8px 40px rgba(0,0,0,0.6);display:none;flex-direction:column;overflow:hidden;font-family:'Segoe UI',sans-serif;}
+#f7cb-win.open{display:flex;}
+#f7cb-head{background:linear-gradient(135deg,#12122a,#1e1e3a);padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(212,175,55,0.2);}
+#f7cb-head img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(212,175,55,0.5));}
+#f7cb-hn{color:#d4af37;font-weight:700;font-size:14px;}
+#f7cb-hs{color:rgba(255,255,255,0.5);font-size:11px;}
+#f7cb-x{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.5);font-size:20px;cursor:pointer;line-height:1;padding:0;}
+#f7cb-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+#f7cb-msgs::-webkit-scrollbar{width:4px;}
+#f7cb-msgs::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.3);border-radius:2px;}
+.cb-bot,.cb-usr{max-width:88%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;word-break:break-word;}
+.cb-bot{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9);align-self:flex-start;border-bottom-left-radius:3px;}
+.cb-usr{background:linear-gradient(135deg,#b8860b,#d4af37);color:#1a1a2e;align-self:flex-end;font-weight:600;border-bottom-right-radius:3px;}
+.cb-dot{display:inline-block;width:6px;height:6px;margin:0 2px;background:#d4af37;border-radius:50%;animation:cb-bounce .9s infinite;}
+.cb-dot:nth-child(2){animation-delay:.15s;}.cb-dot:nth-child(3){animation-delay:.3s;}
+@keyframes cb-bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+#f7cb-qr{padding:0 12px 10px;display:flex;flex-wrap:wrap;gap:6px;}
+.cb-qr{background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);color:#d4af37;padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;transition:background .2s;}
+.cb-qr:hover{background:rgba(212,175,55,0.25);}
+#f7cb-form{display:flex;padding:10px 12px;border-top:1px solid rgba(212,175,55,0.15);gap:8px;}
+#f7cb-inp{flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(212,175,55,0.25);border-radius:20px;padding:8px 14px;color:#fff;font-size:13px;outline:none;}
+#f7cb-inp::placeholder{color:rgba(255,255,255,0.35);}
+#f7cb-send{background:#d4af37;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:14px;color:#1a1a2e;display:flex;align-items:center;justify-content:center;}
+</style>
+<button id="f7cb-btn" onclick="f7T()" aria-label="Abrir chat">💬</button>
+<div id="f7cb-win">
+  <div id="f7cb-head">
+    <img src="logo-nav.webp" width="256" height="106" alt="Foro 7">
+    <div><div id="f7cb-hn">Asistente Foro 7</div><div id="f7cb-hs">🟢 En línea</div></div>
+    <button id="f7cb-x" onclick="f7T()">×</button>
+  </div>
+  <div id="f7cb-msgs"></div>
+  <div id="f7cb-qr"></div>
+  <form id="f7cb-form" onsubmit="return false;">
+    <input id="f7cb-inp" placeholder="Escribe tu pregunta..." autocomplete="off">
+    <button id="f7cb-send" type="submit">➤</button>
+  </form>
+</div>
+<script>
+(function(){
+const WA='https://wa.me/5214779203776';
+const KB=[
+  {kw:['hola','buenos','buenas','saludos','hey'],
+   res:'¡Hola! 👋 Soy el asistente de <strong>Foro 7 Producciones</strong>. Fotografía y video profesional para bodas, XV años y más eventos en León, Gto.\n\n¿En qué te puedo ayudar?',
+   qr:['Ver precios','Bodas','XV Años','Contacto']},
+  {kw:['precio','precios','costo','cuanto','cuánto','tarifa','cobran','vale'],
+   res:'💰 <strong>Paquetes Foro 7:</strong>\n\n• Básico — \n• Completo —  ⭐ Más popular\n• Premium — \n\n🎯 <strong>Adicionales:</strong>\n• Dron 4K — \n• Invitación Digital — \n• Música Personalizada — ',
+   qr:['Básico','Completo','Premium','Cotizar ahora']},
+  {kw:['basico','básico','economico','inicio'],
+   res:'📦 <strong>Paquete Básico — </strong>\n\n✓ 50 fotos impresas 5x7"\n✓ Película USB 4K (2 hrs)\n✓ Foto ampliada 11x14"\n✓ Caja impresa para USB y fotos\n✓ Sesión fotográfica\n✓ 1hr ceremonia + 4hrs fiesta',
+   qr:['Paquete Completo','Ver todos','Cotizar']},
+  {kw:['completo','intermedio','medio'],
+   res:'⭐ <strong>Paquete Completo — </strong> *(Más popular)*\n\n✓ 100 fotos impresas 5x7"\n✓ Película USB editada y musicalizada\n✓ Videoclip para proyectar\n✓ Foto ampliada 50x60cm con marco\n✓ Sesión + misa + fiesta\n✓ 1hr ceremonia + 6hrs fiesta',
+   qr:['Paquete Premium','Paquete Básico','Cotizar']},
+  {kw:['premium','lujo','vip','exclusivo','todo'],
+   res:'💎 <strong>Paquete Premium — </strong>\n\n✓ 200 fotos o fotolibro 30x60cm de lujo\n✓ Película USB editada y musicalizada\n✓ Videoclip para proyectar\n✓ Foto ampliada 60x80cm\n✓ Caja de madera para fotos\n✓ Sesión antes y día del evento\n✓ 1hr ceremonia + 8hrs fiesta',
+   qr:['Cotizar Premium','Ver adicionales','Contacto']},
+  {kw:['drone','dron','aereo','aéreo','aire'],
+   res:'🚁 <strong>Dron 4K — </strong>\n\n✓ Videos cinematográficos desde el aire\n✓ Perspectivas únicas\n✓ Piloto certificado\n✓ Incluido en Paquete Premium\n✓ Agrega  a Básico o Completo',
+   qr:['Paquete Premium','Cotizar con dron','Contacto']},
+  {kw:['invitacion','invitación','digital','web','invitados'],
+   res:'💌 <strong>Invitación Digital — </strong>\n\n✓ Diseño animado personalizado\n✓ Cuenta regresiva\n✓ Mapa interactivo\n✓ RSVP digital\n✓ Acceso desde cualquier dispositivo\n\nVer más en: <a href="https://invitaciones-digitales.invitados.org/" style="color:#d4af37;" target="_blank">invitaciones-digitales.invitados.org</a>',
+   qr:['Ver precios de foto','Cotizar','Contacto']},
+  {kw:['musica','música','cancion','canción','audio','personalizada'],
+   res:'🎵 <strong>Música Personalizada — </strong>\n\n✓ Composición original para tu evento\n✓ Producción de audio profesional\n✓ Entregada en alta calidad\n✓ Ideal para el video del evento',
+   qr:['Ver paquetes','Cotizar música','Contacto']},
+  {kw:['pyme','empresa','negocio','comercial','corporativo','empresas'],
+   res:'\u{1F3E2} <strong>Servicios para PYMES \u2014 Foro 7</strong>\n\n\u{1F4E6} Producto/Cat\u00e1logo \u2014 \n\u{1F3E2} Corporativo/Equipo \u2014 \n\u{1F4F1} Redes Sociales \u2014 /mes\n\u{1F3AC} Video Comercial \u2014 \n\u{1F389} Eventos Empresariales \u2014 \n\n\u{1F681} Dron  en cualquier paquete',
+   qr:['Foto Producto','Video Comercial','Redes Sociales','Cotizar empresa']},
+  {kw:['producto','catalogo','cat\u00e1logo','ecommerce','mercancia'],
+   res:'\u{1F4E6} <strong>Fotograf\u00eda de Producto</strong>\n\n\u2022 B\u00e1sico \u2014  (15 productos, 2 tomas c/u)\n\u2022 Est\u00e1ndar \u2014  (30 productos, 3 tomas c/u)\n\u2022 Cat\u00e1logo Completo \u2014  (60 productos, 4 tomas + lifestyle)\n\nEdici\u00f3n y retoque incluido en todos.',
+   qr:['Video Comercial','Redes Sociales','Cotizar empresa']},
+  {kw:['corporativo','equipo','staff','personal','instalaciones','retrato'],
+   res:'\u{1F3E2} <strong>Fotograf\u00eda Corporativa</strong>\n\n\u2022 B\u00e1sico \u2014  (hasta 10 personas)\n\u2022 Est\u00e1ndar \u2014  (hasta 25 personas + instalaciones)\n\u2022 Empresa Completa \u2014  (equipo sin l\u00edmite + 20 impresiones 5x7")',
+   qr:['Foto Producto','Eventos Empresariales','Cotizar empresa']},
+  {kw:['redes','sociales','instagram','facebook','tiktok','reels','contenido','mensual'],
+   res:'\u{1F4F1} <strong>Contenido para Redes Sociales</strong>\n\n\u2022 B\u00e1sico \u2014 /mes (12 fotos, 2 sesiones)\n\u2022 Est\u00e1ndar \u2014 /mes (20 fotos + 4 Reels, 3 sesiones)\n\u2022 Premium \u2014 /mes (30 fotos + 8 Reels, ilimitadas + estrategia)\n\nSin contratos anuales.',
+   qr:['Video Comercial','Foto Producto','Cotizar empresa']},
+  {kw:['video','comercial','reel','produccion','producci\u00f3n','spot'],
+   res:'\u{1F3AC} <strong>Video Comercial</strong>\n\n\u2022 Reel Promocional \u2014  (30-60 seg, 4hrs)\n\u2022 Video Comercial \u2014  (1-2 min, d\u00eda completo, motion graphics)\n\u2022 Producci\u00f3n Completa \u2014  (hasta 5 min, 2 d\u00edas, dron incluido)',
+   qr:['Redes Sociales','Eventos Empresariales','Cotizar empresa']},
+  {kw:['evento','eventos','inauguracion','inauguraci\u00f3n','convencion','feria'],
+   res:'\u{1F389} <strong>Eventos Empresariales</strong>\n\n\u2022 B\u00e1sico \u2014  (3 hrs, 100 fotos)\n\u2022 Est\u00e1ndar \u2014  (6 hrs, 200 fotos + video 2 min)\n\u2022 Evento Completo \u2014  (10 hrs, 300 fotos + USB + videoclip + dron)',
+   qr:['Video Comercial','Cotizar empresa','Contacto']},
+    {kw:['referido','referidos','recomendar','descuento','amigo'],
+   res:'🤝 <strong>Programa de Referidos</strong>\n\n🎁 <strong>Tú:</strong>  de crédito por cada referido\n🎁 <strong>Tu amigo:</strong> 20% de descuento en su primer evento\n\n¡Sin límite de referidos!',
+   qr:['Cotizar para mí','Contacto']},
+  {kw:['contacto','whatsapp','llamar','telefono','asesor','cotizar','cotizacion'],
+   res:'📲 <strong>¡Contáctanos!</strong>\n\n📞 +52 477 920 3776\n📧 foro7.producciones@hotmail.com\n📍 Padilla 112, Cumbres de Arbide, León, Gto.\n\n<a href="'+WA+'" target="_blank" style="color:#d4af37;">👉 Abrir WhatsApp</a>',
+   qr:[]},
+  {kw:['ubicacion','ubicación','donde','dónde','direccion','leon','gto'],
+   res:'📍 <strong>León, Guanajuato</strong>\n\nPadilla 112, Cumbres de Arbide\nLeón, Gto.\n\n📞 +52 477 920 3776',
+   qr:['Contacto','Ver precios']},
+  {kw:['boda','bodas','novios','matrimonio','wedding'],
+   res:'💍 <strong>Bodas — Foro 7 Producciones</strong>\n\nCapturamos cada momento de tu gran día.\n\n• Básico —  (1hr + 4hrs fiesta)\n• Completo —  (1hr + 6hrs fiesta)\n• Premium —  (1hr + 8hrs fiesta)\n\nFotos impresas, USB, foto ampliada y más.',
+   qr:['Ver paquetes','Agregar dron','Cotizar mi boda']},
+  {kw:['quince','quinces','xv','15','años','cumpleaños'],
+   res:'👑 <strong>XV Años — Foro 7 Producciones</strong>\n\nRecuerdos únicos para el día más especial.\n\n• Básico \n• Completo \n• Premium \n\nFotografía + video + álbum + USB.',
+   qr:['Ver paquetes','Cotizar mis XV','Contacto']},
+  {kw:['disponible','disponibilidad','fecha','agenda','agendar','reservar'],
+   res:'📅 Para verificar disponibilidad para tu fecha, escríbenos directamente:\n\n📞 +52 477 920 3776',
+   qr:['Abrir WhatsApp','Ver precios','Contacto']}
+];
+const FB={res:'No encontré esa respuesta, pero un asesor puede ayudarte ahora. 😊',qr:['Ver precios','Bodas','Contacto por WhatsApp']};
+function nm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ');}
+function match(txt){let best=null,top=0;const t=nm(txt);KB.forEach(i=>{let sc=0;i.kw.forEach(k=>{if(t.includes(nm(k)))sc+=k.length;});if(sc>top){top=sc;best=i;}});return top>0?best:null;}
+function userMsg(t){const d=document.createElement('div');d.className='cb-usr';d.textContent=t;document.getElementById('f7cb-msgs').appendChild(d);d.scrollIntoView({block:'end'});}
+function bot(intent){
+  const msgs=document.getElementById('f7cb-msgs'),qrEl=document.getElementById('f7cb-qr');
+  qrEl.innerHTML='';
+  const typing=document.createElement('div');typing.className='cb-bot';
+  typing.innerHTML='<span class="cb-dot"></span><span class="cb-dot"></span><span class="cb-dot"></span>';
+  msgs.appendChild(typing);typing.scrollIntoView({block:'end'});
+  setTimeout(()=>{
+    typing.remove();
+    const d=document.createElement('div');d.className='cb-bot';
+    d.innerHTML=intent.res.replace(/\n/g,'<br>');
+    msgs.appendChild(d);d.scrollIntoView({block:'end'});
+    (intent.qr||[]).forEach(q=>{const btn=document.createElement('button');btn.className='cb-qr';btn.textContent=q;btn.onclick=()=>qrClick(q);qrEl.appendChild(btn);});
+  },700);
+}
+function qrClick(q){
+  document.getElementById('f7cb-qr').innerHTML='';userMsg(q);
+  if(['cotizar','whatsapp','asesor','abrir whatsapp'].some(t=>nm(q).includes(nm(t)))){window.open(WA,'_blank');return;}
+  bot(match(q)||FB);
+}
+function send(){
+  const inp=document.getElementById('f7cb-inp'),txt=inp.value.trim();if(!txt)return;
+  inp.value='';document.getElementById('f7cb-qr').innerHTML='';userMsg(txt);
+  if(['cotizar','whatsapp','asesor','verificar'].some(t=>nm(txt).includes(nm(t)))){window.open(WA,'_blank');return;}
+  bot(match(txt)||FB);
+}
+function f7T(){
+  const w=document.getElementById('f7cb-win'),open=w.classList.toggle('open');
+  if(open&&!document.getElementById('f7cb-msgs').children.length){
+    bot({res:'¡Hola! 👋 Soy el asistente de <strong>Foro 7 Producciones</strong>.\n\n¿Para qué tipo de evento necesitas fotografía o video? 📸',qr:['Bodas','XV Años','Ver precios','Contacto']});
+  }
+}
+document.getElementById('f7cb-form').addEventListener('submit',send);
+document.getElementById('f7cb-send').addEventListener('click',send);
+window.f7T=f7T;
+})();
+</script>
+<!-- ══ FIN CHATBOT ══════════════════════════════════════════════ -->
+
+<script>window.FORO7_SITE_SLUG="foro7";</script>
+<script src="js/foro7/visitas-foro7.js"></script>
+<script src="js/foro7/foro7-footer.js"></script>
 </body>
 </html>

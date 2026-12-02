@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotización · Foro 7 Producciones</title>
+    <meta name="description" content="Cotización de fotografía y video para bodas, XV años y eventos en León, Guanajuato: paquetes, portafolio y galería digital privada de Foro 7 Producciones.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ===========================
+       VARIABLES + RESET
+    =========================== */
+    :root {
+      --gold:      #d4af37;
+      --gold-lt:   #f5d67b;
+      --gold-dk:   #8a6e10;
+      --dark:      #07070d;
+      --dark2:     #111118;
+      --dark3:     #1c1c28;
+      --ink:       #1a1a24;
+      --gray:      #6b7280;
+      --silver:    #e2ddd6;
+      --cream:     #faf6f0;
+      --white:     #ffffff;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Montserrat',sans-serif;
+      background:#b8b2a8;
+      color:var(--ink);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    h1,h2,h3,h4 { font-family:'Cormorant Garamond',serif; }
+    img { display:block; }
+
+    /* ===========================
+       TOOLBAR (solo pantalla)
+    =========================== */
+    .toolbar {
+      background:var(--dark); padding:13px 28px;
+      display:flex; align-items:center; gap:12px;
+      position:sticky; top:0; z-index:300; flex-wrap:wrap;
+    }
+    .tb-brand {
+      font-family:'Cormorant Garamond',serif; color:#fff;
+      font-size:1.15rem; font-weight:600; flex:1;
+    }
+    .tb-brand span { color:var(--gold); }
+    .tbtn {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:9px 20px; border:none; border-radius:3px;
+      cursor:pointer; font-family:'Montserrat',sans-serif;
+      font-size:.78rem; font-weight:600; text-decoration:none; white-space:nowrap;
+      letter-spacing:.04em;
+    }
+    .tbtn:hover { opacity:.85; }
+    .tbtn-pdf  { background:var(--gold); color:var(--dark); }
+    .tbtn-wa   { background:#25d366; color:#fff; }
+    .tbtn-back { background:transparent; border:1px solid var(--gold); color:var(--gold); }
+
+    /* ===========================
+       HOJA A4
+    =========================== */
+    .sheet {
+      width:210mm;
+      min-height:297mm;
+      margin:24px auto;
+      box-shadow:0 8px 48px rgba(0,0,0,.55);
+      page-break-after:always;
+      overflow:hidden;
+      background:var(--cream);
+      position:relative;
+    }
+    .sheet:last-of-type { page-break-after:avoid; }
+
+    /* ===========================
+       ELEMENTOS COMUNES
+    =========================== */
+    .gold-line { height:2px; background:linear-gradient(90deg,transparent,var(--gold),var(--gold-lt),var(--gold),transparent); }
+    .gold-line-sm { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 28px; }
+
+    /* ornamento tipográfico */
+    .orn {
+      display:flex; align-items:center; gap:10px;
+      color:var(--gold); font-size:.65rem; letter-spacing:.25em;
+      text-transform:uppercase; font-weight:700;
+      margin-bottom:10px;
+    }
+    .orn::before,.orn::after {
+      content:''; flex:1; height:1px;
+      background:linear-gradient(90deg, transparent, var(--gold));
+    }
+    .orn::after { background:linear-gradient(90deg, var(--gold), transparent); }
+
+    .section-rule {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.15rem; font-weight:700; color:var(--dark);
+      letter-spacing:.05em; padding-bottom:5px;
+      border-bottom:2px solid var(--gold);
+      margin-bottom:13px; display:flex; align-items:center; gap:9px;
+    }
+    .section-rule span { color:var(--gold); font-size:.85rem; }
+
+    .ftr {
+      background:var(--dark); color:#555568;
+      text-align:center; padding:8px 28px;
+      font-size:.6rem; line-height:1.9; letter-spacing:.04em;
+    }
+    .ftr a { color:var(--gold); text-decoration:none; }
+
+    /* ===========================
+       PÁGINA 1 — COVER + PACKAGES
+    =========================== */
+
+    /* Hero cover */
+    .cover {
+      position:relative;
+      height:88mm;
+      background:var(--dark);
+      overflow:hidden;
+    }
+    .cover-img {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+      opacity:.45;
+      filter:grayscale(20%);
+    }
+    .cover-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(170deg, rgba(7,7,13,.3) 0%, rgba(7,7,13,.75) 60%, rgba(7,7,13,.97) 100%);
+    }
+    .cover-content {
+      position:relative; z-index:2;
+      height:100%; display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      text-align:center; padding:0 32px;
+    }
+    .cover-logo {
+      height:52px; width:auto; border-radius:4px; margin-bottom:14px;
+      filter:brightness(1.1);
+    }
+    .cover-logo-fb {
+      width:52px; height:52px; background:var(--gold); color:var(--dark);
+      font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700;
+      display:none; align-items:center; justify-content:center;
+      border-radius:6px; margin-bottom:14px;
+    }
+    .cover-eyebrow {
+      font-size:.64rem; color:var(--gold); letter-spacing:.35em;
+      text-transform:uppercase; font-weight:600; margin-bottom:6px;
+    }
+    .cover-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.55rem; font-weight:300; color:#fff;
+      line-height:1.1; letter-spacing:.02em; margin-bottom:4px;
+    }
+    .cover-title em { color:var(--gold); font-style:italic; font-weight:400; }
+    .cover-sub {
+      font-size:.73rem; color:rgba(255,255,255,.6);
+      letter-spacing:.15em; text-transform:uppercase; margin-bottom:14px;
+    }
+    .cover-contact {
+      display:flex; align-items:center; gap:18px;
+      font-size:.68rem; color:rgba(255,255,255,.55);
+      letter-spacing:.06em;
+    }
+    .cover-contact strong { color:var(--gold); font-weight:600; }
+    .cover-contact .sep { color:var(--gold); opacity:.4; }
+
+    /* Página 1 — bajo el cover */
+    .p1-body { padding:16px 28px 0; }
+
+    .intro-cols {
+      display:grid; grid-template-columns:1fr 2fr; gap:18px;
+      margin-bottom:16px; align-items:start;
+    }
+    .intro-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:5rem; font-weight:700; color:var(--gold);
+      line-height:.85; opacity:.25; letter-spacing:-.02em;
+    }
+    .intro-num span { font-size:1.4rem; display:block; opacity:1; color:var(--gold); }
+    .intro-text h3 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.35rem; font-weight:600; color:var(--dark);
+      font-style:italic; margin-bottom:6px;
+    }
+    .intro-text p { font-size:.74rem; color:var(--gray); line-height:1.75; }
+    .intro-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .pill {
+      background:var(--dark); color:var(--gold);
+      font-size:.6rem; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; padding:3px 9px; border-radius:2px;
+    }
+
+    /* Packages — estilo editorial */
+    .pkg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+    .pkg {
+      border:1px solid var(--silver);
+      border-right:none;
+      overflow:hidden;
+    }
+    .pkg:last-child { border-right:1px solid var(--silver); }
+
+    .pkg-banner {
+      padding:14px 14px 10px; text-align:center;
+      position:relative;
+    }
+    .pkg.bas .pkg-banner { background:var(--dark2); }
+    .pkg.com .pkg-banner { background:var(--dark3); border-top:2px solid var(--gold); }
+    .pkg.pre .pkg-banner {
+      background:linear-gradient(160deg,#150f00,#2a1f00);
+      border-top:2px solid var(--gold);
+    }
+
+    .pkg-tier {
+      font-family:'Montserrat',sans-serif;
+      font-size:.58rem; font-weight:700; letter-spacing:.2em;
+      text-transform:uppercase; color:rgba(255,255,255,.4);
+      margin-bottom:4px;
+    }
+    .pkg-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.4rem; font-weight:700; color:#fff;
+      line-height:1; margin-bottom:8px;
+    }
+    .pkg.pre .pkg-name { color:var(--gold); }
+
+    .pkg-price-wrap { margin-bottom:4px; }
+    .pkg-price {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.1rem; font-weight:700; line-height:1;
+    }
+    .pkg.bas .pkg-price { color:#90b8ff; }
+    .pkg.com .pkg-price { color:#7dd87d; }
+    .pkg.pre .pkg-price { color:var(--gold-lt); }
+    .pkg-currency {
+      font-size:.72rem; font-weight:400; color:rgba(255,255,255,.4);
+      letter-spacing:.08em;
+    }
+
+    .pkg-badge {
+      display:inline-block; margin-top:5px;
+      padding:2px 10px; border-radius:1px;
+      font-size:.59rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    }
+    .pkg.bas .pkg-badge { background:rgba(144,184,255,.15); color:#90b8ff; border:1px solid rgba(144,184,255,.3); }
+    .pkg.com .pkg-badge { background:rgba(125,216,125,.15); color:#7dd87d; border:1px solid rgba(125,216,125,.3); }
+    .pkg.pre .pkg-badge { background:var(--gold); color:var(--dark); border:1px solid var(--gold); }
+
+    .pkg-body { background:var(--white); padding:11px 13px; }
+
+    .cov-tag {
+      text-align:center; font-size:.64rem; font-weight:700;
+      letter-spacing:.07em; text-transform:uppercase; color:var(--gold-dk);
+      background:#fdf6e3; border:1px solid #e8d080;
+      padding:4px 7px; border-radius:2px; margin-bottom:9px;
+    }
+
+    .pkg-ul { list-style:none; font-size:.74rem; }
+    .pkg-ul li {
+      display:flex; align-items:flex-start; gap:6px;
+      padding:3px 0; border-bottom:1px solid #f5f0e8;
+    }
+    .pkg-ul li:last-child { border-bottom:none; }
+    .pkg-ul li::before { content:"—"; color:var(--gold); font-weight:700; flex-shrink:0; font-size:.65rem; margin-top:2px; }
+    .pkg-ul li b { font-weight:600; }
+    .pkg-ul li.songs { color:var(--gold-dk); font-weight:600; }
+    .pkg-ul li.songs::before { content:"♪"; font-size:.8rem; margin-top:1px; }
+
+    /* ===========================
+       PÁGINA 2 — GALERÍA
+    =========================== */
+    .gallery-cover {
+      background:var(--dark); height:22mm;
+      display:flex; align-items:center; padding:0 28px;
+      justify-content:space-between; overflow:hidden; position:relative;
+    }
+    .gallery-cover::after {
+      content:'';
+      position:absolute; right:0; top:0; bottom:0; width:50%;
+      background:linear-gradient(90deg,transparent,rgba(212,175,55,.06));
+    }
+    .gallery-cover h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.8rem; font-weight:300; color:#fff; letter-spacing:.04em;
+    }
+    .gallery-cover h2 em { color:var(--gold); font-style:italic; }
+    .gallery-cover p { font-size:.65rem; color:rgba(255,255,255,.4); letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+    .gallery-cover .gc-num {
+      font-family:'Cormorant Garamond',serif; font-size:4.5rem; font-weight:700;
+      color:rgba(212,175,55,.12); line-height:1; letter-spacing:-.02em; z-index:1;
+    }
+
+    .gal-section { padding:14px 28px 0; }
+    .gal-head {
+      display:flex; align-items:center; gap:12px; margin-bottom:9px;
+    }
+    .gal-head-line { flex:1; height:1px; background:var(--silver); }
+    .gal-cat {
+      font-size:.6rem; font-weight:700; letter-spacing:.18em;
+      text-transform:uppercase; padding:3px 12px; border-radius:1px;
+    }
+    .gal-cat.boda { background:var(--dark); color:var(--gold); }
+    .gal-cat.xv   { background:#1a0030; color:#d4a0ff; }
+    .gal-head h3 {
+      font-family:'Cormorant Garamond',serif; font-size:1.15rem;
+      font-weight:700; color:var(--dark); font-style:italic;
+    }
+
+    .gal-grid {
+      display:grid;
+      gap:4px;
+    }
+    .gal-grid.bodas {
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:auto auto;
+    }
+    .gal-grid.xv {
+      grid-template-columns:repeat(4,1fr);
+    }
+
+    .gi {
+      overflow:hidden; border-radius:2px;
+      background:var(--dark2); position:relative;
+    }
+    .gi img { width:100%; height:100%; object-fit:cover; }
+
+    /* tamaños variados */
+    .gi.tall { aspect-ratio:3/4; }
+    .gi.wide { aspect-ratio:16/9; }
+    .gi.sq   { aspect-ratio:1/1; }
+    .gi.r    { aspect-ratio:4/3; }
+
+    /* Bodas: primera fila 4, segunda fila 4 */
+    .gal-grid.bodas .gi { aspect-ratio:4/3; }
+    /* uno más alto en bodas */
+    .gal-grid.bodas .gi.feat { aspect-ratio:3/4; grid-row:span 2; }
+
+    /* XV: igual */
+    .gal-grid.xv .gi { aspect-ratio:4/3; }
+
+    /* caption hover */
+    .gi-cap {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent, rgba(0,0,0,.72));
+      padding:12px 8px 6px;
+      font-size:.55rem; color:rgba(255,255,255,.7);
+      letter-spacing:.06em; text-transform:uppercase;
+      font-weight:600;
+    }
+
+    /* ===========================
+       PÁGINA 3 — PLATAFORMA + EXTRAS
+    =========================== */
+
+    /* Selector hero band */
+    .sel-band {
+      background:var(--dark); padding:16px 28px;
+      display:flex; gap:14px; align-items:center;
+    }
+    .sel-band .sb-num {
+      font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:700;
+      color:rgba(212,175,55,.2); line-height:1; flex-shrink:0;
+    }
+    .sel-band h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.25rem; font-weight:600; color:#fff; margin-bottom:4px;
+    }
+    .sel-band h2 em { color:var(--gold); font-style:italic; }
+    .sel-band p { font-size:.71rem; color:rgba(255,255,255,.5); line-height:1.65; }
+    .sel-band p strong { color:rgba(255,255,255,.85); }
+
+    .feat-grid {
+      display:grid; grid-template-columns:repeat(2,1fr); gap:8px;
+      padding:12px 28px;
+    }
+    .feat {
+      background:var(--white); border:1px solid var(--silver);
+      border-radius:3px; overflow:hidden;
+    }
+    .feat img {
+      width:100%; max-height:120px;
+      object-fit:contain; object-position:top;
+      background:#f0ecec;
+    }
+    .feat-no {
+      width:100%; height:80px;
+      background:linear-gradient(135deg,var(--dark2),var(--dark3));
+      display:flex; align-items:center; justify-content:center; font-size:2rem;
+    }
+    .feat-body { padding:8px 11px; }
+    .feat-body h4 {
+      font-family:'Montserrat',sans-serif; font-size:.73rem;
+      font-weight:700; color:var(--dark); margin-bottom:2px;
+    }
+    .feat-body p { font-size:.66rem; color:var(--gray); line-height:1.5; }
+
+    /* Extras — dos columnas */
+    .extras-sect { padding:12px 28px 0; }
+    .extras-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+
+    .extra-card {
+      background:var(--white); border:1px solid var(--silver); border-radius:3px; padding:11px 13px;
+    }
+    .extra-card h4 {
+      font-family:'Montserrat',sans-serif; font-size:.74rem; font-weight:700;
+      color:var(--dark); margin-bottom:6px;
+      display:flex; align-items:center; gap:7px; letter-spacing:.02em;
+    }
+    .extra-card h4 i { color:var(--gold); width:14px; text-align:center; }
+    .extra-card p  { font-size:.67rem; color:var(--gray); line-height:1.55; }
+    .extra-price { display:block; margin-top:6px; font-size:.78rem; font-weight:700; color:var(--gold-dk); }
+
+    /* Drone table */
+    .drone-tbl { width:100%; border-collapse:collapse; margin-top:8px; font-size:.68rem; }
+    .drone-tbl th {
+      background:var(--dark); color:var(--gold);
+      padding:4px 9px; text-align:left; font-weight:700;
+      font-size:.62rem; letter-spacing:.06em;
+    }
+    .drone-tbl td { padding:4px 9px; border-bottom:1px solid var(--silver); vertical-align:middle; }
+    .drone-tbl tr:last-child td { border-bottom:none; }
+    .drone-tbl td.price { font-weight:700; color:var(--gold-dk); text-align:right; white-space:nowrap; }
+    .drone-tbl tr.highlight td { background:#fdf8e8; font-weight:600; }
+    .drone-tbl tr.highlight td.price { color:var(--gold); }
+
+    /* Logística */
+    .logistica {
+      margin:10px 28px 0; padding:11px 15px;
+      background:#f8f3eb; border-left:3px solid var(--gold);
+      border-radius:0 3px 3px 0;
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .logistica i { color:var(--gold); font-size:1.3rem; flex-shrink:0; margin-top:2px; }
+    .logistica h4 { font-family:'Montserrat',sans-serif; font-size:.73rem; font-weight:700; margin-bottom:4px; }
+    .logistica ul { list-style:none; }
+    .logistica ul li { font-size:.66rem; color:var(--gray); line-height:1.75; }
+    .logistica ul li::before { content:"· "; color:var(--gold); font-weight:700; }
+    .logistica ul li strong { color:var(--ink); }
+
+    /* ===========================
+       PÁGINA 4 — PROCESO + TÉRMINOS
+    =========================== */
+
+    /* Process timeline */
+    .process-band {
+      background:var(--dark); padding:14px 28px;
+    }
+    .process-band .section-rule { color:#fff; border-color:rgba(212,175,55,.5); }
+    .process-band .section-rule span { color:var(--gold); }
+
+    .timeline {
+      display:grid; grid-template-columns:repeat(5,1fr); gap:0;
+      position:relative;
+    }
+    .timeline::before {
+      content:''; position:absolute; top:13px; left:14px; right:14px; height:1px;
+      background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.3),var(--gold));
+    }
+    .tl-step { text-align:center; padding:0 6px; position:relative; }
+    .tl-n {
+      width:27px; height:27px; background:var(--gold); color:var(--dark);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:.7rem; margin:0 auto 8px;
+      position:relative; z-index:2;
+    }
+    .tl-step h4 {
+      font-family:'Montserrat',sans-serif; font-size:.65rem; font-weight:700;
+      color:var(--gold-lt); margin-bottom:4px; letter-spacing:.04em;
+    }
+    .tl-step p { font-size:.62rem; color:rgba(255,255,255,.5); line-height:1.5; }
+    .tl-step p strong { color:rgba(255,255,255,.8); }
+
+    /* Terms */
+    .terms-sect { padding:13px 28px; }
+    .terms-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .term {
+      background:var(--white); border:1px solid var(--silver);
+      border-radius:3px; padding:10px 13px;
+    }
+    .term h4 {
+      font-family:'Montserrat',sans-serif; font-size:.72rem; font-weight:700;
+      color:var(--dark); margin-bottom:5px;
+      display:flex; align-items:center; gap:6px;
+    }
+    .term h4 i { color:var(--gold); width:13px; text-align:center; }
+    .term ul { list-style:none; }
+    .term ul li { font-size:.66rem; color:var(--gray); line-height:1.75; }
+    .term ul li::before { content:"· "; color:var(--gold); font-weight:700; }
+    .term ul li b { color:var(--ink); font-weight:600; }
+
+    /* Firma */
+    .sig-sect { padding:14px 28px 16px; }
+    .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .sig-space { height:30px; }
+    .sig-line { border-top:1.5px solid var(--ink); padding-top:7px; }
+    .sig-line p  { font-size:.64rem; color:var(--gray); }
+    .sig-line b  { display:block; font-size:.68rem; color:var(--ink); margin-top:2px; }
+
+    .vig-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:6px 28px 9px;
+    }
+    .vig-pill {
+      display:inline-flex; align-items:center; gap:7px;
+      background:#fffae8; border:1px solid var(--gold);
+      color:var(--gold-dk); font-size:.67rem; font-weight:700;
+      padding:4px 14px; border-radius:20px;
+    }
+    .vig-row > p { font-size:.62rem; color:var(--gray); max-width:54%; text-align:right; }
+
+    /* ===========================
+       PRINT
+    =========================== */
+    @media print {
+      body { background:#fff; }
+      .toolbar { display:none !important; }
+      .sheet {
+        margin:0; box-shadow:none; width:100%;
+        page-break-after:always;
+      }
+      .sheet:last-of-type { page-break-after:avoid; }
+      @page { size:A4; margin:0; }
+    }
+
+    /* pantalla chica */
+    @media screen and (max-width:760px) {
+      .sheet { width:100%; }
+      .pkg-grid { grid-template-columns:1fr; }
+      .gal-grid.bodas,.gal-grid.xv { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://invitados.org/cotizacion.html">
+    <meta property="og:title" content="Cotización · Foro 7 Producciones">
+    <meta property="og:description" content="Cotización de fotografía y video para bodas, XV años y eventos en León, Guanajuato: paquetes, portafolio y galería digital privada de Foro 7 Producciones.">
+    <meta property="og:url" content="https://invitados.org/cotizacion.html">
+    <meta property="og:image" content="https://invitados.org/og-foro7.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Foro 7 Producciones">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="tb-brand">Foro <span>7</span> · Información y Cotización</div>
+  <button class="tbtn tbtn-pdf" onclick="window.print()">
+    <i class="fas fa-file-pdf"></i> Guardar PDF
+  </button>
+  <a class="tbtn tbtn-wa"
+     href="https://wa.me/524779203776?text=Hola%2C%20vi%20su%20cotizaci%C3%B3n%20y%20me%20interesa%20un%20paquete"
+     target="_blank">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+  </a>
+  <a class="tbtn tbtn-back" href="./eventos.html">
+    <i class="fas fa-arrow-left"></i> Regresar
+  </a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 1 · COVER + PAQUETES
+═══════════════════════════════════════════ -->
+<div class="sheet">
+
+  <!-- COVER HERO -->
+  <div class="cover">
+    <img class="cover-img" src="./images/foto3.jpg" alt=""
+         onerror="this.style.display='none'">
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <img class="cover-logo" src="./logo-nav.webp" width="256" height="106" alt="Foro 7"
+           onerror="this.style.display='none';document.getElementById('covfb').style.display='flex'">
+      <div class="cover-logo-fb" id="covfb">F7</div>
+      <div class="cover-eyebrow">Fotografía · Video · León, Guanajuato</div>
+      <div class="cover-title">Foro <em>7</em> Producciones</div>
+      <div class="cover-sub">Cotización de Servicios 2025–2026</div>
+      <div class="cover-contact">
+        <span><i class="fab fa-whatsapp"></i> <strong>477-920-3776</strong></span>
+        <span class="sep">|</span>
+        <span>Padilla 112, Cumbres de Arbide</span>
+        <span class="sep">|</span>
+        <span>invitados.org</span>
+      </div>
+    </div>
+  </div>
+  <div class="gold-line"></div>
+
+  <!-- INTRO -->
+  <div class="p1-body">
+    <div class="intro-cols">
+      <div>
+        <div class="intro-num">15<span>años</span></div>
+      </div>
+      <div class="intro-text">
+        <h3>Más de 15 años preservando tus momentos más importantes</h3>
+        <p>
+          Fotografía y video profesional para <strong>bodas, XV años, bautizos y eventos sociales</strong>.
+          Capturamos cada instante con calidad cinematográfica 4K, equipo de última generación y
+          una plataforma digital exclusiva donde tú eliges cada detalle antes de la entrega física.
+        </p>
+        <div class="intro-pills">
+          <span class="pill">+500 eventos</span>
+          <span class="pill">4K Cinemático</span>
+          <span class="pill">Drone</span>
+          <span class="pill">Plataforma digital</span>
+          <span class="pill">Música personalizada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAQUETES -->
+    <div class="section-rule"><span>✦</span> Paquetes de Fotografía y Video</div>
+    <div class="pkg-grid">
+
+      <!-- BÁSICO -->
+      <div class="pkg bas">
+        <div class="pkg-banner">
+          <div class="pkg-tier">Paquete</div>
+          <div class="pkg-name">Básico</div>
+          <div class="pkg-price-wrap">
+            <span class="pkg-price"></span>
+            <span class="pkg-currency"> MXN</span>
+          </div>
+          <span class="pkg-badge">Ideal para empezar</span>
+        </div>
+        <div class="pkg-body">
+          <div class="cov-tag">Sesión · Ceremonia · Fiesta Completa</div>
+          <ul class="pkg-ul">
+            <li><b>500 fotos digitales</b> en alta resolución</li>
+            <li>Película completa del evento</li>
+            <li>Video resumen 3–4 minutos</li>
+            <li class="songs">3 canciones personalizadas para el video</li>
+            <li>50 impresiones 5×7 seleccionadas</li>
+            <li>Galería privada en invitados.org</li>
+            <li>Selector de fotos + revisión de video</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COMPLETO -->
+      <div class="pkg com">
+        <div class="pkg-banner">
+          <div class="pkg-tier">Paquete</div>
+          <div class="pkg-name">Completo</div>
+          <div class="pkg-price-wrap">
+            <span class="pkg-price"></span>
+            <span class="pkg-currency"> MXN</span>
+          </div>
+          <span class="pkg-badge">⭐ Más solicitado</span>
+        </div>
+        <div class="pkg-body">
+          <div class="cov-tag">Sesión · Ceremonia · Fiesta Completa</div>
+          <ul class="pkg-ul">
+            <li><b>1,000 fotos digitales</b> en alta resolución</li>
+            <li>Película completa del evento</li>
+            <li>Video resumen 4–6 minutos</li>
+            <li class="songs">5 canciones personalizadas para el video</li>
+            <li>100 impresiones seleccionadas</li>
+            <li>Galería privada en invitados.org</li>
+            <li>Selector + aprobación de video</li>
+            <li>USB con respaldo completo</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="pkg pre">
+        <div class="pkg-banner">
+          <div class="pkg-tier">Paquete</div>
+          <div class="pkg-name">Premium</div>
+          <div class="pkg-price-wrap">
+            <span class="pkg-price"></span>
+            <span class="pkg-currency"> MXN</span>
+          </div>
+          <span class="pkg-badge">✦ Lo mejor de Foro 7</span>
+        </div>
+        <div class="pkg-body">
+          <div class="cov-tag">Sesión · Ceremonia · Fiesta Completa</div>
+          <ul class="pkg-ul">
+            <li><b>1,500 fotos digitales</b> en alta resolución</li>
+            <li>Película cinematográfica completa</li>
+            <li>Video resumen 5–7 minutos</li>
+            <li class="songs">7 canciones personalizadas para el video</li>
+            <li>Álbum de impresiones premium</li>
+            <li>Galería privada en invitados.org</li>
+            <li>Selector + aprobación de video</li>
+            <li>USB con respaldo completo</li>
+            <li>Página de logística del evento</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /pkg-grid -->
+    <p style="font-size:.62rem;color:var(--gray);text-align:center;margin-top:7px;letter-spacing:.02em;">
+      Todos los paquetes cubren: sesión fotográfica previa · ceremonia religiosa · fiesta completa hasta el final.
+    </p>
+  </div>
+
+  <div class="ftr">
+    Foro 7 Producciones &nbsp;·&nbsp; 477-920-3776 &nbsp;·&nbsp;
+    Padilla 112, Cumbres de Arbide, León, Gto. &nbsp;·&nbsp;
+    <a href="https://invitados.org">invitados.org</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp; 1 / 4
+  </div>
+</div><!-- /sheet 1 -->
+
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 2 · GALERÍA DE TRABAJO
+═══════════════════════════════════════════ -->
+<div class="sheet">
+
+  <!-- Header galería -->
+  <div class="gallery-cover">
+    <div>
+      <h2>Nuestro <em>Portafolio</em></h2>
+      <p>Fotografía y video — bodas · XV años · eventos</p>
+    </div>
+    <div class="gc-num">02</div>
+  </div>
+  <div class="gold-line"></div>
+
+  <!-- BODAS -->
+  <div class="gal-section">
+    <div class="gal-head">
+      <span class="gal-cat boda">💍 Bodas</span>
+      <div class="gal-head-line"></div>
+      <h3>Fotografía y Video de Bodas</h3>
+      <div class="gal-head-line"></div>
+    </div>
+
+    <div class="gal-grid bodas">
+      <div class="gi">
+        <img src="images/foto2.webp" width="800" height="800" alt="Novios en su boda en León, Guanajuato — Foro 7 Producciones">
+        <div class="gi-cap">Boda · Foro 7</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto3.jpg" alt="Ceremonia">
+        <div class="gi-cap">Ceremonia religiosa</div>
+      </div>
+      <div class="gi">
+        <img src="images/portafolio/boda-retrato-novios-leon.webp" width="750" height="900" alt="Retrato de novios el día de su boda en León, Guanajuato — Foro 7" loading="lazy">
+        <div class="gi-cap">Boda · León, Gto.</div>
+      </div>
+      <div class="gi">
+        <img src="images/portafolio/boda-ceremonia-religiosa-leon.webp" width="675" height="900" alt="Novios en la ceremonia religiosa de su boda en León — Foro 7" loading="lazy">
+        <div class="gi-cap">Ceremonia</div>
+      </div>
+      <div class="gi">
+        <img src="images/portafolio/boda-sesion-jardin-leon.webp" width="720" height="900" alt="Sesión de fotos de novios en jardín en León, Guanajuato — Foro 7" loading="lazy">
+        <div class="gi-cap">Sesión de boda</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto5.jpg" alt="Recepción">
+        <div class="gi-cap">Recepción</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto6.jpg" alt="Fiesta">
+        <div class="gi-cap">Fiesta</div>
+      </div>
+      <div class="gi">
+        <img src="images/portafolio/xv-expiatorio-panoramica-leon.webp" width="750" height="900" alt="Quinceañera de rosa frente al Templo Expiatorio de León, toma panorámica — Foro 7" loading="lazy">
+        <div class="gi-cap">Toma panorámica · Expiatorio</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- XV AÑOS -->
+  <div class="gal-section" style="padding-top:10px;">
+    <div class="gal-head">
+      <span class="gal-cat xv">👑 XV Años</span>
+      <div class="gal-head-line"></div>
+      <h3>Fotografía y Video de XV Años</h3>
+      <div class="gal-head-line"></div>
+    </div>
+
+    <div class="gal-grid xv">
+      <div class="gi">
+        <img src="images/foro7.webp" width="800" height="1066" alt="Quinceañera con vestido rosa en sesión de XV años en jardín — Foro 7, León">
+        <div class="gi-cap">XV Años · Foro 7</div>
+      </div>
+      <div class="gi">
+        <img src="images/foto1.webp" width="800" height="1200" alt="Quinceañera con vestido azul en el Templo Expiatorio de León — Foro 7">
+        <div class="gi-cap">Sesión XV Años</div>
+      </div>
+      <div class="gi">
+        <img src="images/portafolio/xv-expiatorio-noche-leon.webp" width="675" height="900" alt="Quinceañera con vestido azul marino de noche frente al Templo Expiatorio de León — Foro 7" loading="lazy">
+        <div class="gi-cap">Quinceañera elegante</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto4.jpg" alt="XV Años ceremonia">
+        <div class="gi-cap">Ceremonia XV</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto7.jpg" alt="XV Años fiesta">
+        <div class="gi-cap">Fiesta XV Años</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto8.jpg" alt="XV Años vals">
+        <div class="gi-cap">Vals</div>
+      </div>
+      <div class="gi">
+        <img src="images/portafolio/xv-vestido-rosa-parque-leon.webp" width="900" height="750" alt="Quinceañera con vestido rosa en sesión de XV años en parque de León — Foro 7" loading="lazy">
+        <div class="gi-cap">Video 4K</div>
+      </div>
+      <div class="gi">
+        <img src="./images/foto2.jpg" alt="XV Años portada">
+        <div class="gi-cap">XV Años</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr" style="margin-top:10px;">
+    Foro 7 Producciones &nbsp;·&nbsp; 477-920-3776 &nbsp;·&nbsp;
+    <a href="https://invitados.org">invitados.org</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp; 2 / 4
+  </div>
+</div><!-- /sheet 2 -->
+
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 3 · PLATAFORMA DIGITAL + SERVICIOS ADICIONALES
+═══════════════════════════════════════════ -->
+<div class="sheet">
+
+  <!-- Selector band -->
+  <div class="sel-band">
+    <div class="sb-num">03</div>
+    <div>
+      <h2>Tu Galería <em>Digital Privada</em></h2>
+      <p>
+        Después del evento creamos tu página exclusiva en <strong>invitados.org</strong>.
+        Desde ahí ves todas tus fotos, <strong>eliges cuáles imprimir</strong>,
+        <strong>revisas y apruebas el video completo</strong> antes de recibir todo en físico.
+        Sin instalar apps — solo el enlace.
+      </p>
+    </div>
+  </div>
+  <div class="gold-line"></div>
+
+  <!-- Features del selector -->
+  <div class="feat-grid">
+
+    <div class="feat">
+      <div class="feat-no">🖼️</div>
+      <div class="feat-body">
+        <h4>Explora tu galería completa</h4>
+        <p>Navega entre todas las fotos. Un contador muestra en tiempo real cuántas llevas elegidas.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-no">🎬</div>
+      <div class="feat-body">
+        <h4>Ve y aprueba el video completo</h4>
+        <p>Accede al video de tu evento directo desde la plataforma. Solicita cambios antes de la entrega.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-no">📋</div>
+      <div class="feat-body">
+        <h4>Decide qué hacer con cada foto</h4>
+        <p>Marca para: <b>imprimir</b>, <b>ampliar</b>, <b>usar en invitación</b> o <b>descartar</b>.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-no">✏️</div>
+      <div class="feat-body">
+        <h4>Pide cambios antes de imprimir</h4>
+        <p>Ajusta edición o video directamente desde la plataforma, sin esperar la entrega física.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Logística -->
+  <div class="logistica">
+    <i class="fas fa-clipboard-list"></i>
+    <div>
+      <h4>Página de Logística del Evento — incluida en Paquete Premium</h4>
+      <ul>
+        <li>Horarios y ubicaciones de preparativos, ceremonia, sesión y salón</li>
+        <li>Rutas y tiempos de traslado entre locaciones</li>
+        <li>Indicaciones para fotógrafo, videógrafo y familia el día del evento</li>
+        <li>Restricciones del templo y protocolo del salón</li>
+        <li>Contactos de todos los involucrados en un solo lugar</li>
+        <li>Accesible desde celular · Ejemplo: <strong>boda-juan-manuel-luz-mariana.invitados.org</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Servicios adicionales -->
+  <div class="extras-sect">
+    <div style="margin-bottom:9px;" class="section-rule"><span>✦</span> Servicios Adicionales</div>
+    <div class="extras-grid">
+
+      <!-- DRONE -->
+      <div class="extra-card">
+        <h4><i class="fas fa-helicopter"></i> Video Drone</h4>
+        <p>Tomas aéreas cinematográficas. Elige solo la cobertura que necesitas:</p>
+        <table class="drone-tbl">
+          <thead>
+            <tr>
+              <th>Cobertura</th>
+              <th style="text-align:right;">Precio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Solo misa / ceremonia</td><td class="price"></td></tr>
+            <tr><td>Solo sesión fotográfica</td><td class="price"></td></tr>
+            <tr><td>Solo fiesta / recepción</td><td class="price"></td></tr>
+            <tr class="highlight"><td>Sesión + Misa + Fiesta completa</td><td class="price"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <!-- INVITACIÓN WEB -->
+        <div class="extra-card">
+          <h4><i class="fas fa-envelope-open-text"></i> Invitación Web</h4>
+          <p>Diseño exclusivo con RSVP, mapa interactivo, cuenta regresiva, galería y música. Incluye:</p>
+          <ul style="list-style:none;margin-top:5px;font-size:.67rem;color:var(--gray);">
+            <li style="padding:2px 0;border-bottom:1px dotted #e8e0d4;">♪ <b style="color:var(--ink);">1 canción personalizada</b> para la invitación</li>
+            <li style="padding:2px 0;border-bottom:1px dotted #e8e0d4;">🎬 <b style="color:var(--ink);">Videoclip de presentación</b> con 15–20 fotos que tú envías</li>
+            <li style="padding:2px 0;">♪ <b style="color:var(--ink);">1 canción personalizada</b> incluida en el videoclip</li>
+          </ul>
+          <span class="extra-price">hasta </span>
+        </div>
+        <!-- MÚSICA -->
+        <div class="extra-card">
+          <h4><i class="fas fa-music"></i> Canciones Personalizadas</h4>
+          <p>Composición o arreglo exclusivo para <b>vals, vals con papás</b> y momentos especiales durante la fiesta. Se usan también en la edición de video.</p>
+          <span class="extra-price">2 canciones · </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ftr" style="margin-top:10px;">
+    Foro 7 Producciones &nbsp;·&nbsp; 477-920-3776 &nbsp;·&nbsp;
+    <a href="https://invitados.org">invitados.org</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp; 3 / 4
+  </div>
+</div><!-- /sheet 3 -->
+
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 4 · PROCESO + TÉRMINOS + FIRMA
+═══════════════════════════════════════════ -->
+<div class="sheet">
+
+  <!-- Proceso timeline -->
+  <div class="process-band">
+    <div class="section-rule" style="color:#fff;border-color:rgba(212,175,55,.4);">
+      <span>✦</span> De la Reserva a la Entrega — 5 Pasos
+    </div>
+    <div class="timeline">
+      <div class="tl-step">
+        <div class="tl-n">1</div>
+        <h4>Aparta Fecha</h4>
+        <p><strong>10% de anticipo</strong> por cualquier método: efectivo, transferencia, tarjeta, CoDi o SPEI.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-n">2</div>
+        <h4>Tu Evento</h4>
+        <p>Cubrimos <strong>sesión · ceremonia · fiesta completa</strong>. Sin límite de tiempo.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-n">3</div>
+        <h4>Acceso Digital</h4>
+        <p>Con <strong>≥ 80% del pago</strong> recibido, enviamos fotos y video en digital. Galería privada en 15–30 días.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-n">4</div>
+        <h4>Seleccionas</h4>
+        <p>Eliges fotos, <strong>apruebas el video</strong>, pides cambios. Sin prisa.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-n">5</div>
+        <h4>WhatsApp → Entrega</h4>
+        <p>Nos avisas por <strong>WhatsApp</strong>. Coordinamos impresión y entrega física.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gold-line"></div>
+
+  <!-- Términos -->
+  <div class="terms-sect">
+    <div class="section-rule"><span>✦</span> Términos y Condiciones</div>
+    <div class="terms-grid">
+
+      <div class="term">
+        <h4><i class="fas fa-credit-card"></i> Anticipo y Pago</h4>
+        <ul>
+          <li><b>10% de anticipo</b> para reservar la fecha en el calendario.</li>
+          <li>Saldo restante: día del evento o en las fechas acordadas.</li>
+          <li>Métodos: <b>efectivo, transferencia, tarjeta, CoDi, SPEI</b>.</li>
+          <li>El anticipo se acredita al total del paquete.</li>
+        </ul>
+      </div>
+
+      <div class="term">
+        <h4><i class="fas fa-calendar-check"></i> Vigencia</h4>
+        <ul>
+          <li>Esta cotización tiene vigencia de <b>30 días naturales</b>.</li>
+          <li>Precios pueden cambiar para eventos a más de 12 meses.</li>
+          <li>Fecha no garantizada hasta confirmar el anticipo.</li>
+        </ul>
+      </div>
+
+      <div class="term">
+        <h4><i class="fas fa-times-circle"></i> Cancelaciones y Reembolsos</h4>
+        <ul>
+          <li><b>Más de 30 días</b> de anticipación: reprogramación sin costo.</li>
+          <li><b>Menos de 30 días</b>: el anticipo del 10% no es reembolsable.</li>
+          <li>Fuerza mayor comprobable: reprogramación sin penalización.</li>
+        </ul>
+      </div>
+
+      <div class="term">
+        <h4><i class="fas fa-map-marker-alt"></i> Traslados Fuera de León</h4>
+        <ul>
+          <li>Trabajamos en todo Guanajuato y estados vecinos.</li>
+          <li>Sin costo de traslado; <b>solo hospedaje una noche</b> para el equipo.</li>
+          <li>El alojamiento se coordina con anticipación.</li>
+        </ul>
+      </div>
+
+      <div class="term">
+        <h4><i class="fas fa-box"></i> Entrega del Material</h4>
+        <ul>
+          <li>Todas las fotos y video se envían en <b>digital</b> una vez cubierto al menos el <b>80% del total</b> del evento.</li>
+          <li>Galería en línea disponible en <b>15–30 días</b> tras el evento.</li>
+          <li>Entrega física (impresiones + USB) <b>después de selección en invitados.org</b> y confirmación por WhatsApp.</li>
+          <li>Respaldo digital por <b>12 meses</b> en servidores.</li>
+        </ul>
+      </div>
+
+      <div class="term">
+        <h4><i class="fas fa-copyright"></i> Uso de Imágenes</h4>
+        <ul>
+          <li>El cliente recibe licencia de <b>uso personal ilimitado</b>.</li>
+          <li>Foro 7 puede usar imágenes para portafolio, respetando privacidad.</li>
+          <li><b>Confidencialidad total</b> disponible al contratar, sin costo.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Firma -->
+  <div class="sig-sect">
+    <div class="orn">Acuerdo de Servicios</div>
+    <div class="sig-grid">
+      <div>
+        <div class="sig-space"></div>
+        <div class="sig-line">
+          <p>Firma de aceptación del cliente</p>
+          <b>Nombre: _________________________________</b>
+          <b style="margin-top:3px;">Fecha: ___ / ___ / _______</b>
+        </div>
+      </div>
+      <div>
+        <div class="sig-space"></div>
+        <div class="sig-line">
+          <p>Arturo Cruz · Foro 7 Producciones</p>
+          <b>Fotógrafo y Videógrafo Profesional</b>
+          <b style="margin-top:3px;">León, Gto. · 477-920-3776</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-line-sm"></div>
+
+  <div class="vig-row">
+    <span class="vig-pill"><i class="fas fa-clock"></i> Vigencia: 30 días naturales</span>
+    <p>Al confirmar el anticipo, el cliente acepta todos los términos y condiciones descritos en este documento.</p>
+  </div>
+
+  <div class="ftr">
+    Foro 7 Producciones &nbsp;·&nbsp; Padilla 112, Cumbres de Arbide, León, Gto. &nbsp;·&nbsp; 477-920-3776 &nbsp;·&nbsp;
+    <a href="https://invitados.org">invitados.org</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp; 4 / 4
+  </div>
+
+</div><!-- /sheet 4 -->
+
+
+<script>window.FORO7_SITE_SLUG="foro7";</script>
+<script src="js/foro7/visitas-foro7.js"></script>
+<script src="js/foro7/foro7-footer.js"></script>
+</body>
+</html>

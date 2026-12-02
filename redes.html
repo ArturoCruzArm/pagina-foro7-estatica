@@ -1,240 +1,331 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portafolio Digital & Redes Sociales | Foro 7 Producciones</title>
-    <meta name="description" content="Síguenos en Instagram, TikTok, YouTube y Facebook. Portafolio de bodas, XV años, eventos y corporativo en León, Guanajuato.">
+    <meta name="description" content="Síguenos en Instagram, TikTok, YouTube y Facebook. Portafolio de bodas, XV años, eventos y corporativo. León, Guanajuato.">
+    <meta property="og:title" content="Portafolio Digital | Foro 7 Producciones">
     <meta property="og:url" content="https://invitados.org/redes.html">
     <link rel="canonical" href="https://invitados.org/redes.html">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
     <style>
-        /* redes-specific */
-        .redes-hero{min-height:58vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;}
-        .redes-hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(212,175,55,0.08) 0%,transparent 60%);pointer-events:none;}
-        .redes-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#b8860b;}
-        .redes-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4rem);font-weight:700;color:var(--color-heading,#1a1a1a);margin-bottom:20px;line-height:1.15;}
-        .redes-hero h1 em{color:#d4af37;font-style:italic;}
-        .redes-hero p{color:var(--color-text,#555);font-size:1.05rem;max-width:540px;margin-bottom:36px;}
-        .r-stats{display:flex;gap:48px;margin-top:48px;padding-top:36px;border-top:1px solid rgba(0,0,0,0.08);flex-wrap:wrap;}
-        .r-stat .val{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#d4af37;}
-        .r-stat .lbl{font-size:12px;color:var(--color-text-muted,#999);letter-spacing:1px;margin-top:4px;}
-        .sec-redes{padding:100px 0;}
-        .redes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
-        .red-card{background:var(--color-surface,#f9f9f9);border:1px solid rgba(0,0,0,0.07);border-radius:16px;padding:28px 22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:all 0.3s;}
-        .red-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.09);}
-        .p-icon-w{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;}
-        .p-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--color-heading,#1a1a1a);font-weight:600;}
-        .p-handle{font-size:11px;color:var(--color-text-muted,#999);letter-spacing:1px;}
-        .p-desc{font-size:0.86rem;color:var(--color-text,#666);line-height:1.6;flex:1;}
-        .p-cta{font-size:11px;font-weight:600;letter-spacing:1px;padding:9px 18px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;color:#fff;}
-        .ci .p-icon-w{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
-        .ci:hover{border-color:rgba(225,48,108,0.25);box-shadow:0 20px 50px rgba(225,48,108,0.08);}
-        .ci .p-cta{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);}
-        .ctt .p-icon-w{background:#010101;color:#00f2ea;font-size:13px;font-weight:900;}
-        .ctt .p-cta{background:#010101;border:1px solid #00f2ea;color:#00f2ea;}
-        .cfb .p-icon-w,.cfb .p-cta{background:#1877f2;}
-        .cfb:hover{border-color:rgba(24,119,242,0.25);}
-        .cyt .p-icon-w,.cyt .p-cta{background:#ff0000;}
-        .cyt:hover{border-color:rgba(255,0,0,0.25);}
-        .cvm .p-icon-w,.cvm .p-cta{background:#1ab7ea;}
-        .cgm .p-icon-w{background:#fff;border:1px solid #e0e0e0;color:#4285f4;}
-        .cgm .p-cta{background:#4285f4;}
-        .cgm:hover{border-color:rgba(66,133,244,0.25);}
-        .cwa .p-icon-w,.cwa .p-cta{background:#25d366;}
-        .cwa:hover{border-color:rgba(37,211,102,0.25);box-shadow:0 20px 50px rgba(37,211,102,0.08);}
-        .sec-port-r{padding:100px 0;background:var(--color-surface,#f9f9f9);}
-        .port-r-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px;}
-        .port-r-card{background:var(--color-bg,#fff);border:1px solid rgba(0,0,0,0.07);border-radius:16px;padding:32px 26px;display:flex;align-items:center;gap:22px;text-decoration:none;transition:all 0.3s;}
-        .port-r-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.07);border-color:rgba(212,175,55,0.3);}
-        .pr-icon{width:60px;height:60px;background:rgba(212,175,55,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
-        .port-r-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--color-heading,#1a1a1a);margin-bottom:6px;}
-        .port-r-card p{font-size:0.86rem;color:var(--color-text,#666);}
-        .pr-arrow{margin-left:auto;color:#d4af37;font-size:20px;flex-shrink:0;}
+        :root{--primary:#0a0a0f;--secondary:#d4af37;--accent:#b8860b;--gold-light:#f5d67b;--dark:#050507;--surface:#111118;--surface2:#1a1a28;--glass:rgba(255,255,255,0.04);--glass-border:rgba(212,175,55,0.2);--text:rgba(255,255,255,0.9);--text-muted:rgba(255,255,255,0.55);--gradient-gold:linear-gradient(135deg,#d4af37 0%,#f5d67b 50%,#d4af37 100%);}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'Montserrat',sans-serif;background:var(--primary);color:var(--text);line-height:1.7;overflow-x:hidden;}
+        h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2;}
+        .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+        .gold{color:var(--secondary);}
+        .section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:var(--secondary);padding:6px 18px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+        .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all 0.3s;}
+        .btn-gold{background:var(--gradient-gold);color:#0a0a0f;box-shadow:0 4px 20px rgba(212,175,55,0.35);}
+        .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,175,55,0.5);}
+        .btn-outline{background:transparent;border:1.5px solid var(--secondary);color:var(--secondary);}
+        .btn-outline:hover{background:var(--secondary);color:#0a0a0f;}
+        .btn-wa{background:#25d366;color:#fff;}
+        .btn-wa:hover{background:#20b858;transform:translateY(-2px);}
+        /* NAV */
+        .nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(5,5,7,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+        .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+        .nav-logo img{height:36px;width:auto;}
+        .nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;}
+        .nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+        .nav-links a{color:var(--text-muted);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:color 0.2s;}
+        .nav-links a:hover,.nav-links a.active{color:var(--secondary);}
+        .nav-cta{background:var(--gradient-gold);color:#0a0a0f!important;padding:8px 20px;border-radius:4px;}
+        .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+        /* HERO */
+        .hero{min-height:58vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:64px;background:var(--dark);}
+        .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,0.04) 1px,transparent 1px);background-size:60px 60px;}
+        .hero-content{position:relative;z-index:2;padding:60px 0;}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.4);color:var(--secondary);padding:8px 20px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;}
+        .hero h1{font-size:clamp(2.8rem,7vw,5rem);color:#fff;margin-bottom:24px;}
+        .hero h1 em{color:var(--secondary);font-style:normal;}
+        .hero-desc{font-size:1.05rem;color:var(--text-muted);margin-bottom:36px;max-width:560px;}
+        .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+        .hero-stats{display:flex;gap:48px;margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;}
+        .hero-stat .val{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--secondary);line-height:1;}
+        .hero-stat .lbl{font-size:12px;color:var(--text-muted);letter-spacing:1px;margin-top:4px;}
+        /* SOCIAL CARDS */
+        .redes{padding:100px 0;}
+        .redes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+        .red-card{background:var(--surface);border:1px solid var(--glass-border);border-radius:12px;padding:32px 24px;display:flex;flex-direction:column;gap:14px;text-decoration:none;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;}
+        .red-card:hover{transform:translateY(-6px);}
+        .plat-icon{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex-shrink:0;}
+        .plat-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#fff;font-weight:600;}
+        .plat-handle{font-size:11px;color:var(--text-muted);letter-spacing:1px;}
+        .plat-desc{font-size:0.88rem;color:var(--text-muted);line-height:1.6;flex:1;}
+        .plat-cta{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;border-radius:4px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;color:#fff;}
+        /* Platform colors */
+        .c-ig{border-color:rgba(225,48,108,0.3);}
+        .c-ig:hover{border-color:rgba(225,48,108,0.7);box-shadow:0 16px 40px rgba(225,48,108,0.2);}
+        .c-ig .plat-icon{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+        .c-ig .plat-cta{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);}
+        .c-tt{border-color:rgba(0,242,234,0.25);}
+        .c-tt:hover{border-color:rgba(0,242,234,0.6);box-shadow:0 16px 40px rgba(0,242,234,0.1);}
+        .c-tt .plat-icon{background:#111;border:1px solid rgba(0,242,234,0.4);color:#00f2ea;}
+        .c-tt .plat-cta{background:transparent;border:1px solid #00f2ea;color:#00f2ea;}
+        .c-fb{border-color:rgba(24,119,242,0.3);}
+        .c-fb:hover{border-color:rgba(24,119,242,0.6);box-shadow:0 16px 40px rgba(24,119,242,0.15);}
+        .c-fb .plat-icon,.c-fb .plat-cta{background:#1877f2;}
+        .c-yt{border-color:rgba(255,0,0,0.3);}
+        .c-yt:hover{border-color:rgba(255,0,0,0.6);box-shadow:0 16px 40px rgba(255,0,0,0.15);}
+        .c-yt .plat-icon,.c-yt .plat-cta{background:#ff0000;}
+        .c-vm{border-color:rgba(26,183,234,0.3);}
+        .c-vm:hover{border-color:rgba(26,183,234,0.6);}
+        .c-vm .plat-icon,.c-vm .plat-cta{background:#1ab7ea;}
+        .c-gm{border-color:rgba(66,133,244,0.3);}
+        .c-gm:hover{border-color:rgba(66,133,244,0.6);}
+        .c-gm .plat-icon{background:#fff;border:1px solid #e0e0e0;}
+        .c-gm .plat-icon i{background:linear-gradient(135deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .c-gm .plat-cta{background:#4285f4;}
+        .c-wa{border-color:rgba(37,211,102,0.3);}
+        .c-wa:hover{border-color:rgba(37,211,102,0.6);box-shadow:0 16px 40px rgba(37,211,102,0.2);}
+        .c-wa .plat-icon,.c-wa .plat-cta{background:#25d366;}
+        /* PORTFOLIO */
+        .portfolio{padding:100px 0;background:var(--surface);}
+        .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px;}
+        .port-card{background:var(--primary);border:1px solid var(--glass-border);border-radius:12px;padding:36px 28px;display:flex;align-items:center;gap:24px;text-decoration:none;transition:all 0.3s;}
+        .port-card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,0.5);}
+        .port-icon{width:68px;height:68px;background:rgba(212,175,55,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+        .port-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin-bottom:8px;}
+        .port-card p{font-size:0.88rem;color:var(--text-muted);}
+        .port-arrow{margin-left:auto;color:var(--secondary);font-size:18px;flex-shrink:0;}
+        /* CTA */
+        .cta-section{padding:100px 0;text-align:center;}
+        .cta-box{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--glass-border);border-radius:16px;padding:60px 48px;}
+        .cta-box h2{font-size:clamp(2rem,5vw,3rem);color:#fff;margin-bottom:16px;}
+        .cta-box p{color:var(--text-muted);font-size:1rem;margin-bottom:40px;}
+        .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+        /* FOOTER */
+        .footer{padding:40px 0;background:var(--dark);border-top:1px solid var(--glass-border);}
+        .footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+        .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;}
+        .footer-logo span{color:var(--secondary);}
+        .footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+        .footer-links a{color:var(--text-muted);font-size:13px;text-decoration:none;transition:color 0.2s;}
+        .footer-links a:hover{color:var(--secondary);}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;margin-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+        .footer-bottom p{color:var(--text-muted);font-size:12px;}
+        /* WA FLOAT */
+        .wa-float{position:fixed;bottom:32px;right:32px;z-index:999;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,0.4);transition:all 0.3s;}
+        .wa-float:hover{transform:scale(1.1);}
+        /* RESPONSIVE */
         @media(max-width:1024px){.redes-grid{grid-template-columns:repeat(2,1fr);}}
-        @media(max-width:768px){.redes-grid,.port-r-grid{grid-template-columns:1fr;}.redes-hero{padding:100px 0 60px;}}
+        @media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.redes-grid,.portfolio-grid{grid-template-columns:1fr;}.cta-box{padding:40px 24px;}}
     </style>
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="manifest.json">
+    <meta property="og:description" content="Síguenos en Instagram, TikTok, YouTube y Facebook. Portafolio de bodas, XV años, eventos y corporativo. León, Guanajuato.">
+    <meta property="og:image" content="https://invitados.org/og-foro7.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Foro 7 Producciones">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <div id="shared-header"></div>
 
-    <!-- Hero -->
-    <section class="redes-hero" id="inicio">
-        <div class="redes-hero-overlay"></div>
-        <div class="container">
-            <div class="redes-hero-content" data-aos="fade-up">
-                <div class="redes-badge"><i class="fas fa-share-alt"></i> Portafolio Digital</div>
-                <h1>Encuéntranos <em>en Redes</em></h1>
-                <p>Más de 15 años de fotografía y video en León, Guanajuato. Síguenos en Instagram, TikTok, YouTube y nuestras tres presencias de Facebook.</p>
-                <div style="display:flex;gap:16px;flex-wrap:wrap;">
-                    <a href="https://www.instagram.com/foro7/" target="_blank" rel="noopener noreferrer" class="cta-button primary" style="text-decoration:none;"><i class="fab fa-instagram"></i> Instagram</a>
-                    <a href="#redes-carousel" class="cta-button secondary" style="text-decoration:none;"><i class="fas fa-images"></i> Ver carrusel</a>
-                    <a href="https://wa.me/5214779203776?text=Hola,%20vi%20su%20portafolio%20en%20redes%20y%20me%20interesa%20cotizar" target="_blank" rel="noopener noreferrer" class="cta-button secondary" style="text-decoration:none;"><i class="fab fa-whatsapp"></i> Cotizar</a>
-                </div>
-                <div class="r-stats">
-                    <div class="r-stat"><div class="val">15+</div><div class="lbl">Años de experiencia</div></div>
-                    <div class="r-stat"><div class="val">500+</div><div class="lbl">Eventos fotografiados</div></div>
-                    <div class="r-stat"><div class="val">9</div><div class="lbl">Canales activos</div></div>
-                </div>
+<!-- NAV -->
+<nav class="nav">
+    <a href="index.html" class="nav-logo">
+        <img src="logo-nav.webp" width="256" height="106" alt="Foro 7 Producciones">
+        <span class="nav-logo-text">Foro 7</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="bodas.html">Bodas</a></li>
+        <li><a href="xv-anos.html">XV A&ntilde;os</a></li>
+        <li><a href="eventos.html">Eventos</a></li>
+        <li><a href="empresas.html">Empresas</a></li>
+        <li><a href="corporativo.html">Corporativo</a></li>
+        <li><a href="redes.html" class="active">Redes</a></li>
+        <li><a href="https://wa.me/5214779203776" class="nav-cta" target="_blank" rel="noopener">Cotizar</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-grid"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-share-alt"></i>&nbsp; Portafolio Digital</div>
+            <h1>Encuéntranos <em>en Redes</em></h1>
+            <p class="hero-desc">M&aacute;s de 15 a&ntilde;os de fotograf&iacute;a y video en Le&oacute;n, Guanajuato. S&iacute;guenos en Instagram, TikTok y YouTube para descubrir nuestro portafolio completo.</p>
+            <div class="hero-actions">
+                <a href="https://www.instagram.com/foro7/" class="btn btn-gold" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://wa.me/5214779203776?text=Hola,%20vi%20su%20portafolio%20en%20redes%20y%20me%20interesa%20cotizar" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Cotizar</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="val">15+</div><div class="lbl">A&ntilde;os de experiencia</div></div>
+                <div class="hero-stat"><div class="val">500+</div><div class="lbl">Eventos fotografiados</div></div>
+                <div class="hero-stat"><div class="val">7</div><div class="lbl">Plataformas activas</div></div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="service-carousel-section" id="redes-carousel" aria-labelledby="redes-carousel-title" data-service-carousel data-carousel-label="portafolio de redes">
-        <div class="service-carousel-heading">
-            <span class="section-kicker"><i class="fas fa-share-alt"></i> Portafolio visual</span>
-            <h2 id="redes-carousel-title">Carrusel de redes</h2>
-            <p>Antes de saltar a Instagram, Facebook o YouTube, mira una selecci&oacute;n de estilos que ya puedes contratar.</p>
-        </div>
-        <div class="service-carousel-shell">
-            <button class="service-carousel-btn prev" type="button" data-carousel-prev aria-label="Ver publicaci&oacute;n anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-            <div class="service-carousel-track" tabindex="0" aria-label="Galer&iacute;a deslizable del portafolio en redes" data-carousel-track>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/boda-recepcion-elegante-foro7.webp" alt="Foto de boda lista para redes sociales" width="1536" height="1024" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Bodas para compartir</h3><p>Im&aacute;genes limpias para portada, reels, historias y publicaciones familiares.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/xv-retrato-lila-foro7.webp" alt="Retrato de XV a&ntilde;os para redes sociales" width="1024" height="1536" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Retrato editorial</h3><p>Fotos verticales pensadas para verse bien en feed, historias y portada de invitaci&oacute;n.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/video-4k-cinematografico.webp" alt="Video cinematogr&aacute;fico para YouTube y Vimeo" width="1200" height="800" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Video para plataformas</h3><p>Trailers, highlights y piezas completas para YouTube, Vimeo y env&iacute;o privado.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/arturo-cruz-fotografo.webp" alt="Contenido de marca personal para redes" width="1024" height="1536" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Behind the scenes</h3><p>Material del proceso, equipo y producci&oacute;n para reforzar confianza en redes.</p></div>
-                </article>
-                <article class="service-carousel-slide" data-carousel-slide>
-                    <img src="images/gallery/tomas-aereas-dron.webp" alt="Toma con drone para portafolio digital" width="1200" height="800" loading="lazy" decoding="async">
-                    <div class="service-carousel-info"><h3>Drone y escala</h3><p>Tomas a&eacute;reas que destacan locaci&oacute;n y producci&oacute;n, ideales para video corto.</p></div>
-                </article>
-            </div>
-            <button class="service-carousel-btn next" type="button" data-carousel-next aria-label="Ver siguiente publicaci&oacute;n"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-        </div>
-        <div class="service-carousel-dots" aria-label="Navegaci&oacute;n del carrusel de redes" data-carousel-dots></div>
-        <div class="service-carousel-cta">
-            <a href="https://wa.me/5214779203776?text=Hola%2C%20vi%20el%20carrusel%20de%20redes%20y%20quiero%20cotizar" class="cta-button primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Cotizar por WhatsApp</a>
-        </div>
-    </section>
+<!-- REDES SOCIALES -->
+<section class="redes" id="redes">
+    <div class="container">
+        <div class="section-label"><i class="fas fa-hashtag"></i>&nbsp; Enc&uacute;entranos</div>
+        <h2 style="font-size:clamp(2rem,5vw,3.2rem);color:#fff;margin-bottom:16px;">Nuestras <span class="gold">Redes Sociales</span></h2>
+        <p style="color:var(--text-muted);font-size:1.05rem;max-width:600px;">S&iacute;guenos para ver trabajo reciente, behind the scenes e inspiraci&oacute;n visual.</p>
+        <div class="redes-grid">
 
-    <!-- Redes -->
-    <section class="sec-redes" id="redes">
-        <div class="container">
-            <div data-aos="fade-up">
-                <span class="badge">Enc&uacute;entranos</span>
-                <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);color:var(--color-heading,#1a1a1a);margin:16px 0 12px;">Nuestras <span style="color:#d4af37;">Redes Sociales</span></h2>
-                <p style="color:var(--color-text,#666);font-size:1rem;max-width:620px;">S&iacute;guenos para ver trabajo reciente, inspiraci&oacute;n, behind the scenes y contacto directo en nuestras tres cuentas de Facebook.</p>
-            </div>
-            <div class="redes-grid">
-                <a href="https://www.instagram.com/foro7/" target="_blank" rel="noopener noreferrer" class="red-card ci" data-aos="fade-up" data-aos-delay="50">
-                    <div class="p-icon-w"><i class="fab fa-instagram"></i></div>
-                    <div class="p-name">Instagram</div><div class="p-handle">@foro7</div>
-                    <p class="p-desc">Fotos y reels de bodas, XV a&ntilde;os y eventos. Portafolio visual m&aacute;s actualizado.</p>
-                    <span class="p-cta"><i class="fab fa-instagram"></i> Seguir</span>
-                </a>
-                <a href="https://www.tiktok.com/@forosietefotograf" target="_blank" rel="noopener noreferrer" class="red-card ctt" data-aos="fade-up" data-aos-delay="100">
-                    <div class="p-icon-w">TK</div>
-                    <div class="p-name">TikTok</div><div class="p-handle">@forosietefotograf</div>
-                    <p class="p-desc">Behind the scenes y transformaciones antes/despu&eacute;s de nuestros proyectos.</p>
-                    <span class="p-cta">Ver en TikTok</span>
-                </a>
-                <a href="https://www.facebook.com/Foro7Prod" target="_blank" rel="noopener noreferrer" class="red-card cfb" data-aos="fade-up" data-aos-delay="150">
-                    <div class="p-icon-w"><i class="fab fa-facebook-f"></i></div>
-                    <div class="p-name">Facebook Página</div><div class="p-handle">Foro7Prod</div>
-                    <p class="p-desc">Página principal para álbumes completos, reseñas, promociones y publicaciones del negocio.</p>
-                    <span class="p-cta"><i class="fab fa-facebook-f"></i> Seguir página</span>
-                </a>
-                <a href="https://www.facebook.com/Foro7Productor" target="_blank" rel="noopener noreferrer" class="red-card cfb" data-aos="fade-up" data-aos-delay="175">
-                    <div class="p-icon-w"><i class="fab fa-facebook-f"></i></div>
-                    <div class="p-name">Facebook Productor</div><div class="p-handle">Foro7Productor</div>
-                    <p class="p-desc">Perfil de productor para comunicación personal, seguimiento de proyectos y trato cercano con Arturo.</p>
-                    <span class="p-cta"><i class="fab fa-facebook-f"></i> Ver perfil</span>
-                </a>
-                <a href="https://www.facebook.com/forosiete/" target="_blank" rel="noopener noreferrer" class="red-card cfb" data-aos="fade-up" data-aos-delay="200">
-                    <div class="p-icon-w"><i class="fab fa-facebook-f"></i></div>
-                    <div class="p-name">Facebook Forosiete</div><div class="p-handle">forosiete</div>
-                    <p class="p-desc">Perfil hist&oacute;rico de Foro 7 para quienes ya nos ubican como Forosiete.</p>
-                    <span class="p-cta"><i class="fab fa-facebook-f"></i> Ver perfil</span>
-                </a>
-                <a href="https://www.youtube.com/@Foro7" target="_blank" rel="noopener noreferrer" class="red-card cyt" data-aos="fade-up" data-aos-delay="250">
-                    <div class="p-icon-w"><i class="fab fa-youtube"></i></div>
-                    <div class="p-name">YouTube</div><div class="p-handle">@Foro7</div>
-                    <p class="p-desc">Videos completos de bodas y XV a&ntilde;os, trailers y showreels en 4K.</p>
-                    <span class="p-cta"><i class="fab fa-youtube"></i> Ver Canal</span>
-                </a>
-                <a href="https://vimeo.com/produccionesforo7" target="_blank" rel="noopener noreferrer" class="red-card cvm" data-aos="fade-up" data-aos-delay="300">
-                    <div class="p-icon-w"><i class="fab fa-vimeo-v"></i></div>
-                    <div class="p-name">Vimeo</div><div class="p-handle">produccionesforo7</div>
-                    <p class="p-desc">Portafolio cinematogr&aacute;fico premium en alta calidad sin compresi&oacute;n.</p>
-                    <span class="p-cta"><i class="fab fa-vimeo-v"></i> Ver</span>
-                </a>
-                <a href="https://www.google.com/maps/search/Foro+7+Producciones+Le%C3%B3n+Guanajuato" target="_blank" rel="noopener noreferrer" class="red-card cgm" data-aos="fade-up" data-aos-delay="350">
-                    <div class="p-icon-w"><i class="fab fa-google"></i></div>
-                    <div class="p-name">Google Business</div><div class="p-handle">Foro 7 Producciones</div>
-                    <p class="p-desc">Rese&ntilde;as verificadas en Google Maps. D&eacute;janos tu opini&oacute;n.</p>
-                    <span class="p-cta"><i class="fab fa-google"></i> Ver en Google</span>
-                </a>
-                <a href="https://wa.me/5214779203776?text=Hola,%20vi%20su%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar" target="_blank" rel="noopener noreferrer" class="red-card cwa" data-aos="fade-up" data-aos-delay="400">
-                    <div class="p-icon-w"><i class="fab fa-whatsapp"></i></div>
-                    <div class="p-name">WhatsApp</div><div class="p-handle">477-920-3776</div>
-                    <p class="p-desc">Cont&aacute;ctanos directamente. Respuesta &lt;24 hrs, lunes a s&aacute;bado.</p>
-                    <span class="p-cta"><i class="fab fa-whatsapp"></i> Mensaje</span>
-                </a>
-            </div>
-        </div>
-    </section>
+            <a href="https://www.instagram.com/foro7/" target="_blank" rel="noopener" class="red-card c-ig">
+                <div class="plat-icon"><i class="fab fa-instagram"></i></div>
+                <div class="plat-name">Instagram</div>
+                <div class="plat-handle">@foro7</div>
+                <p class="plat-desc">Fotos y reels de bodas, XV a&ntilde;os y eventos. El canal m&aacute;s actualizado para ver nuestra est&eacute;tica y estilo visual.</p>
+                <span class="plat-cta"><i class="fab fa-instagram"></i> Seguir en Instagram</span>
+            </a>
 
-    <!-- Portafolio -->
-    <section class="sec-port-r" id="portafolio">
-        <div class="container">
-            <div data-aos="fade-up">
-                <span class="badge">Portafolio</span>
-                <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);color:var(--color-heading,#1a1a1a);margin:16px 0 12px;">Explora Nuestro <span style="color:#d4af37;">Trabajo</span></h2>
-                <p style="color:var(--color-text,#666);font-size:1rem;max-width:560px;">Descubre nuestra colecci&oacute;n de proyectos por categor&iacute;a.</p>
-            </div>
-            <div class="port-r-grid">
-                <a href="bodas.html" class="port-r-card" data-aos="fade-up" data-aos-delay="50"><div class="pr-icon">💍</div><div><h3>Bodas</h3><p>Fotograf&iacute;a y video con drone 4K. Cobertura completa del d&iacute;a.</p></div><i class="fas fa-arrow-right pr-arrow"></i></a>
-                <a href="xv-anos.html" class="port-r-card" data-aos="fade-up" data-aos-delay="100"><div class="pr-icon">👑</div><div><h3>XV A&ntilde;os</h3><p>Sesiones editoriales con m&uacute;ltiples locaciones y propuestas.</p></div><i class="fas fa-arrow-right pr-arrow"></i></a>
-                <a href="eventos.html" class="port-r-card" data-aos="fade-up" data-aos-delay="150"><div class="pr-icon">🥂</div><div><h3>Eventos Sociales</h3><p>Bautizos, graduaciones, aniversarios. Cobertura discreta.</p></div><i class="fas fa-arrow-right pr-arrow"></i></a>
-                <a href="corporativo.html" class="port-r-card" data-aos="fade-up" data-aos-delay="200"><div class="pr-icon">💼</div><div><h3>Corporativo &amp; Empresas</h3><p>Foto de producto, video institucional y contenido para PyMEs.</p></div><i class="fas fa-arrow-right pr-arrow"></i></a>
+            <a href="https://www.tiktok.com/@forosietefotograf" target="_blank" rel="noopener" class="red-card c-tt">
+                <div class="plat-icon" style="font-size:18px;font-weight:900;">TK</div>
+                <div class="plat-name">TikTok</div>
+                <div class="plat-handle">@forosietefotograf</div>
+                <p class="plat-desc">Behind the scenes, tips de fotograf&iacute;a de boda y transformaciones antes/despu&eacute;s. Contenido din&aacute;mico y cercano.</p>
+                <span class="plat-cta">Ver en TikTok</span>
+            </a>
+
+            <a href="https://www.facebook.com/Foro7Prod/" target="_blank" rel="noopener" class="red-card c-fb">
+                <div class="plat-icon"><i class="fab fa-facebook-f"></i></div>
+                <div class="plat-name">Facebook</div>
+                <div class="plat-handle">Foro7Prod</div>
+                <p class="plat-desc">&Aacute;lbumes completos de eventos, rese&ntilde;as de clientes y promociones especiales para familias de Le&oacute;n.</p>
+                <span class="plat-cta"><i class="fab fa-facebook-f"></i> Seguir en Facebook</span>
+            </a>
+
+            <a href="https://www.youtube.com/@Foro7" target="_blank" rel="noopener" class="red-card c-yt">
+                <div class="plat-icon"><i class="fab fa-youtube"></i></div>
+                <div class="plat-name">YouTube</div>
+                <div class="plat-handle">@Foro7</div>
+                <p class="plat-desc">Videos completos de bodas y XV a&ntilde;os, trailers cinematogr&aacute;ficos y showreels corporativos en 4K.</p>
+                <span class="plat-cta"><i class="fab fa-youtube"></i> Ver Canal</span>
+            </a>
+
+            <a href="https://vimeo.com/produccionesforo7" target="_blank" rel="noopener" class="red-card c-vm">
+                <div class="plat-icon"><i class="fab fa-vimeo-v"></i></div>
+                <div class="plat-name">Vimeo</div>
+                <div class="plat-handle">produccionesforo7</div>
+                <p class="plat-desc">Portafolio cinematogr&aacute;fico premium en alta calidad. Nuestros mejores trabajos sin compresi&oacute;n.</p>
+                <span class="plat-cta"><i class="fab fa-vimeo-v"></i> Ver Portafolio</span>
+            </a>
+
+            <a href="https://www.google.com/maps/search/Foro+7+Producciones+Le%C3%B3n+Guanajuato" target="_blank" rel="noopener" class="red-card c-gm">
+                <div class="plat-icon"><i class="fab fa-google"></i></div>
+                <div class="plat-name">Google Business</div>
+                <div class="plat-handle">Foro 7 Producciones</div>
+                <p class="plat-desc">Rese&ntilde;as verificadas de clientes reales en Google Maps. Enc&uacute;entranos y d&eacute;janos tu opini&oacute;n.</p>
+                <span class="plat-cta"><i class="fab fa-google"></i> Ver en Google</span>
+            </a>
+
+            <a href="https://wa.me/5214779203776?text=Hola,%20vi%20su%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar" target="_blank" rel="noopener" class="red-card c-wa">
+                <div class="plat-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="plat-name">WhatsApp</div>
+                <div class="plat-handle">477-920-3776</div>
+                <p class="plat-desc">Cont&aacute;ctanos directamente para cotizar tu evento. Respuesta en menos de 24&nbsp;hrs, lunes a s&aacute;bado.</p>
+                <span class="plat-cta"><i class="fab fa-whatsapp"></i> Enviar Mensaje</span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- PORTAFOLIO POR CATEGORÍA -->
+<section class="portfolio" id="portafolio">
+    <div class="container">
+        <div class="section-label"><i class="fas fa-images"></i>&nbsp; Portafolio</div>
+        <h2 style="font-size:clamp(2rem,5vw,3.2rem);color:#fff;margin-bottom:16px;">Explora Nuestro <span class="gold">Trabajo</span></h2>
+        <p style="color:var(--text-muted);font-size:1.05rem;max-width:600px;">Cada evento es &uacute;nico. Descubre nuestra colecci&oacute;n completa por categor&iacute;a.</p>
+        <div class="portfolio-grid">
+            <a href="bodas.html" class="port-card">
+                <div class="port-icon"><i class="fas fa-heart" style="color:var(--secondary)"></i></div>
+                <div><h3>Bodas</h3><p>Fotograf&iacute;a y video cinematogr&aacute;fico. Cobertura completa con drone y c&aacute;mara 4K.</p></div>
+                <i class="fas fa-arrow-right port-arrow"></i>
+            </a>
+            <a href="xv-anos.html" class="port-card">
+                <div class="port-icon"><i class="fas fa-star" style="color:var(--secondary)"></i></div>
+                <div><h3>XV A&ntilde;os</h3><p>Sesiones editoriales con m&uacute;ltiples escenarios y propuestas de vestidos.</p></div>
+                <i class="fas fa-arrow-right port-arrow"></i>
+            </a>
+            <a href="eventos.html" class="port-card">
+                <div class="port-icon"><i class="fas fa-glass-cheers" style="color:var(--secondary)"></i></div>
+                <div><h3>Eventos Sociales</h3><p>Bautizos, graduaciones, aniversarios. Cobertura discreta y profesional.</p></div>
+                <i class="fas fa-arrow-right port-arrow"></i>
+            </a>
+            <a href="corporativo.html" class="port-card">
+                <div class="port-icon"><i class="fas fa-briefcase" style="color:var(--secondary)"></i></div>
+                <div><h3>Corporativo &amp; Empresas</h3><p>Foto de producto, video institucional y contenido mensual para PyMEs.</p></div>
+                <i class="fas fa-arrow-right port-arrow"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+    <div class="container">
+        <div class="cta-box">
+            <div class="section-label" style="margin:0 auto 20px;"><i class="fas fa-paper-plane"></i>&nbsp; &iquest;Listo para empezar?</div>
+            <h2>&iquest;Listo para tu <span class="gold">Pr&oacute;ximo Proyecto?</span></h2>
+            <p>S&iacute;guenos en redes, revisa el portafolio y cuando est&eacute;s listo, escr&iacute;benos. Sin compromiso.</p>
+            <div class="cta-actions">
+                <a href="https://wa.me/5214779203776?text=Hola,%20vi%20su%20portafolio%20y%20me%20interesa%20cotizar" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Cotizar por WhatsApp</a>
+                <a href="index.html" class="btn btn-outline"><i class="fas fa-home"></i> Sitio Principal</a>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- CTA -->
-    <section style="padding:100px 0;text-align:center;" id="contacto">
-        <div class="container">
-            <div style="max-width:600px;margin:0 auto;background:var(--color-surface,#f9f9f9);border:1px solid rgba(212,175,55,0.2);border-radius:20px;padding:60px 40px;" data-aos="zoom-in">
-                <span class="badge">Listo para Empezar</span>
-                <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--color-heading,#1a1a1a);margin:16px 0 16px;">&iquest;Listo para tu <span style="color:#d4af37;">Pr&oacute;ximo Proyecto?</span></h2>
-                <p style="color:var(--color-text,#666);margin-bottom:40px;">S&iacute;guenos en redes, revisa el portafolio y cuando est&eacute;s listo, cont&aacute;ctanos.</p>
-                <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-                    <a href="https://wa.me/5214779203776?text=Hola,%20vi%20su%20portafolio%20en%20redes%20y%20me%20interesa%20cotizar" target="_blank" rel="noopener noreferrer" class="cta-button primary" style="text-decoration:none;"><i class="fab fa-whatsapp"></i> Cotizar por WhatsApp</a>
-                    <a href="index.html" class="cta-button secondary" style="text-decoration:none;"><i class="fas fa-home"></i> Inicio</a>
-                </div>
-            </div>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">Foro <span>7</span> Producciones</div>
+            <nav class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="bodas.html">Bodas</a>
+                <a href="xv-anos.html">XV A&ntilde;os</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="empresas.html">Empresas</a>
+                <a href="corporativo.html">Corporativo</a>
+                <a href="redes.html">Redes</a>
+            </nav>
+            <a href="https://wa.me/5214779203776" class="btn btn-wa" target="_blank" rel="noopener" style="font-size:12px;padding:10px 20px;"><i class="fab fa-whatsapp"></i> 477-920-3776</a>
         </div>
-    </section>
+        <div style="display:flex;justify-content:center;gap:20px;padding:20px 0;flex-wrap:wrap;">
+            <a href="https://www.instagram.com/foro7/" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--text-muted);font-size:18px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#e1306c'" onmouseout="this.style.color=''"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@forosietefotograf" target="_blank" rel="noopener" aria-label="TikTok" style="color:var(--text-muted);font-size:18px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#00f2ea'" onmouseout="this.style.color=''"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.facebook.com/Foro7Prod/" target="_blank" rel="noopener" aria-label="Facebook" style="color:var(--text-muted);font-size:18px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#1877f2'" onmouseout="this.style.color=''"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/@Foro7" target="_blank" rel="noopener" aria-label="YouTube" style="color:var(--text-muted);font-size:18px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color=''"><i class="fab fa-youtube"></i></a>
+            <a href="https://vimeo.com/produccionesforo7" target="_blank" rel="noopener" aria-label="Vimeo" style="color:var(--text-muted);font-size:18px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#1ab7ea'" onmouseout="this.style.color=''"><i class="fab fa-vimeo-v"></i></a>
+            <a href="https://wa.me/5214779203776" target="_blank" rel="noopener" aria-label="WhatsApp" style="color:var(--text-muted);font-size:18px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#25d366'" onmouseout="this.style.color=''"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Foro 7 Producciones &mdash; Le&oacute;n, Guanajuato, M&eacute;xico</p>
+            <p>Fotograf&iacute;a y video profesional para bodas, eventos y empresas</p>
+        </div>
+    </div>
+</footer>
 
-    <div id="shared-footer"></div>
+<a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20cotizar" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-    <a href="https://wa.me/5214779203776?text=Hola,%20me%20interesa%20cotizar" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="script.js"></script>
-    <script>AOS.init({duration:800,once:true,offset:80});</script>
-    <script src="shared-layout.js"></script>
+<script>
+document.querySelector('.nav-toggle').addEventListener('click',function(){
+    var m=document.querySelector('.nav-links');
+    m.style.display=m.style.display==='flex'?'none':'flex';
+});
+</script>
 
-<script>window.FORO7_SITE_SLUG="pagina-foro7";</script>
-<script src="js/visitas-foro7.js"></script>
-<script src="js/foro7-footer.js"></script>
+<script>window.FORO7_SITE_SLUG="foro7";</script>
+<script src="js/foro7/visitas-foro7.js"></script>
+<script src="js/foro7/foro7-footer.js"></script>
 </body>
 </html>
