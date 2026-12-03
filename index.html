@@ -952,13 +952,11 @@
                     <div class="calculator-container">
                         <div class="calculator-form">
                             <div class="form-group">
-                                <label for="eventType">Tipo de Evento:</label>
-                                <select id="eventType" aria-label="Seleccionar tipo de evento">
-                                    <option value="boda" data-price="3500">Boda web ($3,500)</option>
-                                    <option value="quinces" data-price="2800">XV A&ntilde;os web ($2,800)</option>
-                                    <option value="bautizo" data-price="2000">Bautizo web ($2,000)</option>
-                                    <option value="graduacion" data-price="2500">Graduaci&oacute;n web ($2,500)</option>
-                                    <option value="baby-shower" data-price="1800">Baby shower web ($1,800)</option>
+                                <label for="eventType">Nivel de invitaci&oacute;n (precio de lanzamiento):</label>
+                                <select id="eventType" aria-label="Seleccionar nivel de invitación">
+                                    <option value="basica" data-price="999">B&aacute;sica &mdash; dise&ntilde;o, cuenta regresiva y mapa ($999)</option>
+                                    <option value="interactiva" data-price="1499" selected>Interactiva &mdash; + confirmaci&oacute;n RSVP y lista de invitados ($1,499)</option>
+                                    <option value="completa" data-price="2199">Completa &mdash; + log&iacute;stica, acceso con QR y selector de fotos ($2,199)</option>
                                 </select>
                             </div>
 
@@ -967,20 +965,20 @@
                                     <legend>Funcionalidades Extra:</legend>
                                     <div class="checkbox-group">
                                         <label class="checkbox-item">
-                                            <input type="checkbox" id="extra-music" data-price="500" aria-label="Agregar música de fondo">
-                                            <span>🎵 M&uacute;sica de fondo (+$500)</span>
+                                            <input type="checkbox" id="extra-music" data-price="200" aria-label="Agregar música de fondo">
+                                            <span>🎵 M&uacute;sica de fondo (+$200)</span>
                                         </label>
                                         <label class="checkbox-item">
-                                            <input type="checkbox" id="extra-gallery" data-price="800" aria-label="Agregar galería de fotos">
-                                            <span>📸 Galer&iacute;a de fotos (+$800)</span>
+                                            <input type="checkbox" id="extra-gallery" data-price="300" aria-label="Agregar galería de fotos">
+                                            <span>📸 Galer&iacute;a de fotos (+$300)</span>
                                         </label>
                                         <label class="checkbox-item">
-                                            <input type="checkbox" id="extra-gifts" data-price="400" aria-label="Agregar lista de regalos">
-                                            <span>🎁 Lista de regalos (+$400)</span>
+                                            <input type="checkbox" id="extra-gifts" data-price="200" aria-label="Agregar lista de regalos">
+                                            <span>🎁 Lista de regalos (+$200)</span>
                                         </label>
                                         <label class="checkbox-item">
-                                            <input type="checkbox" id="extra-rsvp" data-price="600" aria-label="Agregar dashboard de RSVPs">
-                                            <span>📊 Dashboard de RSVPs (+$600)</span>
+                                            <input type="checkbox" id="extra-rsvp" data-price="300" aria-label="Agregar dashboard de RSVPs">
+                                            <span>📊 Dashboard de RSVPs (+$300)</span>
                                         </label>
                                     </div>
                                 </fieldset>
@@ -2021,22 +2019,22 @@ const KB=[
    res:'¡Hola! 👋 Soy el asistente de <strong>Foro 7 Producciones</strong>. Creamos invitaciones digitales únicas para tu evento especial.\n\n¿En qué te puedo ayudar?',
    qr:['Ver precios','Bodas','XV Años','¿Qué incluye?','Contacto']},
   {kw:['precio','precios','costo','cuanto','cuánto','tarifa','cobran','vale'],
-   res:'💰 <strong>Precios de Invitaciones Digitales:</strong>\n\n• Boda — $3,500 MXN\n• XV Años — $2,800 MXN\n• Bautizo — $2,000 MXN\n• Graduación — $2,500 MXN\n• Baby Shower — $1,800 MXN\n\n🎵 <strong>Extras:</strong>\n• Música de fondo — +$500\n• Galería de fotos — +$800\n• Lista de regalos — +$400\n• Dashboard RSVP — +$600',
+   res:'💰 <strong>Precios de Invitaciones Digitales:</strong>\n\n<em>Precio de lanzamiento, para cualquier evento:</em>\n• Básica — $999 MXN (diseño, cuenta regresiva, mapa)\n• Interactiva — $1,499 MXN (+ RSVP y lista de invitados)\n• Completa — $2,199 MXN (+ logística, acceso con QR, selector de fotos)\n\n🎵 <strong>Extras:</strong>\n• Música de fondo — +$200\n• Galería de fotos — +$300\n• Lista de regalos — +$200\n• Dashboard RSVP — +$300',
    qr:['Boda','XV Años','¿Qué incluye?','Cotizar ahora']},
   {kw:['boda','novios','matrimonio','wedding'],
-   res:'💍 <strong>Invitación Boda — $3,500 MXN</strong>\n\n✓ Diseño animado personalizado\n✓ Cuenta regresiva\n✓ Mapa interactivo\n✓ RSVP\n✓ Galería de pareja\n✓ Info de hospedaje\n✓ Música opcional',
+   res:'💍 <strong>Invitación Boda — desde $999 MXN</strong>\n\n✓ Diseño animado personalizado\n✓ Cuenta regresiva\n✓ Mapa interactivo\n✓ RSVP\n✓ Galería de pareja\n✓ Info de hospedaje\n✓ Música opcional',
    qr:['Agregar galería ','Agregar RSVP ','Cotizar mi boda']},
   {kw:['quince','quinces','xv','15','años','cumpleaños'],
-   res:'👑 <strong>Invitación XV Años — $2,800 MXN</strong>\n\n✓ Diseño elegante personalizado\n✓ Cuenta regresiva\n✓ Mapa de la fiesta\n✓ RSVP\n✓ Galería de fotos\n✓ Tema y colores a elegir',
+   res:'👑 <strong>Invitación XV Años — desde $999 MXN</strong>\n\n✓ Diseño elegante personalizado\n✓ Cuenta regresiva\n✓ Mapa de la fiesta\n✓ RSVP\n✓ Galería de fotos\n✓ Tema y colores a elegir',
    qr:['Agregar música ','Cotizar mis XV']},
   {kw:['bautizo','bautismo','comunion'],
-   res:'✝️ <strong>Invitación Bautizo — $2,000 MXN</strong>\n\n✓ Diseño religioso personalizado\n✓ Datos del evento\n✓ RSVP\n✓ Mapa interactivo\n✓ Foto del bebé',
+   res:'✝️ <strong>Invitación Bautizo — desde $999 MXN</strong>\n\n✓ Diseño religioso personalizado\n✓ Datos del evento\n✓ RSVP\n✓ Mapa interactivo\n✓ Foto del bebé',
    qr:['Cotizar bautizo','Ver extras','Contacto']},
   {kw:['graduacion','graduación','egreso','escuela'],
-   res:'🎓 <strong>Invitación Graduación — $2,500 MXN</strong>\n\n✓ Diseño académico moderno\n✓ Info del evento\n✓ RSVP\n✓ Galería\n✓ Mapa',
+   res:'🎓 <strong>Invitación Graduación — desde $999 MXN</strong>\n\n✓ Diseño académico moderno\n✓ Info del evento\n✓ RSVP\n✓ Galería\n✓ Mapa',
    qr:['Cotizar graduación','Contacto']},
   {kw:['baby','shower','bebe','bebé','embarazo'],
-   res:'🍼 <strong>Invitación Baby Shower — $1,800 MXN</strong>\n\n✓ Diseño tierno personalizado\n✓ Datos del evento\n✓ Lista de regalos opcional\n✓ RSVP\n✓ Mapa',
+   res:'🍼 <strong>Invitación Baby Shower — desde $999 MXN</strong>\n\n✓ Diseño tierno personalizado\n✓ Datos del evento\n✓ Lista de regalos opcional\n✓ RSVP\n✓ Mapa',
    qr:['Cotizar baby shower','Contacto']},
   {kw:['extra','extras','musica','música','galeria','galería','rsvp','regalo','regalos'],
    res:'🎁 <strong>Extras Opcionales:</strong>\n\n• 🎵 Música de fondo — +$500\n• 📸 Galería de fotos — +$800\n• 🎁 Lista de regalos — +$400\n• ✅ Dashboard RSVP — +$600',
