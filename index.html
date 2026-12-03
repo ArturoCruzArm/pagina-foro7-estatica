@@ -29,7 +29,7 @@
         // Function to update consent (call when user accepts cookies)
         function acceptAnalytics() {
             gtag('consent', 'update', {
-                'analytics_storage': 'granted'
+                'analytics_storage': 'granted', 'ad_storage': 'granted', 'ad_user_data': 'granted'
             });
             localStorage.setItem('analytics_consent', 'granted');
         }
@@ -452,6 +452,7 @@
     }
     </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://invitados.org/#juan-arturo-cruz-armenta", "name": "Juan Arturo Cruz Armenta", "alternateName": "Arturo Cruz", "jobTitle": "Fotógrafo y videógrafo", "url": "https://invitados.org/#nosotros", "worksFor": {"@id": "https://invitados.org/#business"}}</script>
+    <script src="js/gtag-foro7.js" defer></script>
 </head>
 
 <body>
