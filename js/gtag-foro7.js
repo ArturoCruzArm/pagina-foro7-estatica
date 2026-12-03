@@ -5,7 +5,7 @@
      para que sepas que ese contacto vino de la publicidad y lo anotes en el panel.
    Para la conversión directa de Google Ads, pon aquí el ID AW-… y la etiqueta de conversión cuando la crees. */
 (function () {
-  var GA_ID = 'G-HFZH4ZTGFT';
+  var GA_ID = 'G-E62DCG5M7D';
   var ADS_ID = '';            // p. ej. 'AW-1234567890'
   var ADS_WA_LABEL = '';      // etiqueta de la conversión "Clic a WhatsApp"
 
