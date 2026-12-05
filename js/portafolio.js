@@ -49,17 +49,9 @@
     fetch(SB + '/rest/v1/rpc/portafolio_publico', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_tipo: tipo || null }) })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (lista) {
-        var pasados = lista.filter(function (e) { return e.fecha && e.fecha < hoy; });
-        var proximos = lista.filter(function (e) { return !e.fecha || e.fecha >= hoy; }).reverse();
-        var ver = pasados.length ? 'pasados' : 'proximos';
-        function pintar() {
-          var l = ver === 'pasados' ? pasados : proximos;
-          el.innerHTML = '<div class="pf-bar"><button data-v="pasados" class="' + (ver === 'pasados' ? 'on' : '') + '">Eventos pasados (' + pasados.length + ')</button>' +
-            '<button data-v="proximos" class="' + (ver === 'proximos' ? 'on' : '') + '">Próximos (' + proximos.length + ')</button></div>' +
-            (l.length ? '<div class="pf-grid">' + l.map(ficha).join('') + '</div>' : '<div class="pf-vacio">Aún no hay eventos aquí.</div>');
-          el.querySelectorAll('.pf-bar button').forEach(function (b) { b.onclick = function () { ver = b.getAttribute('data-v'); pintar(); }; });
-        }
-        pintar();
+        // Solo eventos ya realizados (sin fecha = ya realizado); los futuros no se muestran.
+        var l = lista.filter(function (e) { return !e.fecha || e.fecha <= hoy; });
+        el.innerHTML = l.length ? '<div class="pf-grid">' + l.map(ficha).join('') + '</div>' : '<div class="pf-vacio">Aún no hay eventos aquí.</div>';
       })
       .catch(function () { el.innerHTML = '<div class="pf-vacio">No se pudieron cargar los eventos.</div>'; });
   }
