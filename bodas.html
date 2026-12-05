@@ -1988,13 +1988,11 @@
             <div class="container">
                 <div class="section-header">
                     <div class="section-tag">Invitaciones</div>
-                    <h2 class="section-title">Eventos Recientes</h2>
-                    <p class="section-subtitle">Explora las invitaciones digitales de nuestros clientes</p>
+                    <h2 class="section-title">Eventos que hemos cubierto</h2>
+                    <p class="section-subtitle">Fotos, invitación y videos de cada evento</p>
                 </div>
-                <div class="events-filter">
-                    <button class="filter-btn active" data-filter="boda">Bodas</button>
-                </div>
-                <div class="events-grid" id="eventsGrid"></div>
+                <div id="portafolio" data-tipo="boda"></div>
+                <p style="text-align:center;margin-top:24px"><a href="eventos-bodas.html" class="event-btn" style="display:inline-block;width:auto;padding:12px 26px">Ver todas las fichas</a></p>
             </div>
         </section>
         <!-- TESTIMONIOS -->
@@ -2288,47 +2286,6 @@
             if (e.key === 'ArrowRight' && lbNext) lbNext.click();
         });
         
-        const eventosData = [
-            { nombre: "Bernardo & Fatima", tipo: "boda", fecha: "2026-01-24", url: "https://boda-bernardo-fatima.invitados.org" },
-            { nombre: "Alejandro & Mayra", tipo: "boda", fecha: "2025-12-13", url: "https://boda-alejandro-mayra.invitados.org" },
-            { nombre: "Juan Manuel & Luz", tipo: "boda", fecha: "2025-11-22", url: "https://boda-juan-manuel-luz-mariana.invitados.org" },
-            { nombre: "Itzel & Javier", tipo: "boda", fecha: "2025-12-13", url: "https://boda-itzel-javier.invitados.org" },
-            { nombre: "Jadelik", tipo: "xv", fecha: "2025-11-16", url: "https://jade.invitados.org" },
-            { nombre: "Geraldine", tipo: "xv", fecha: "2025-12-31", url: "https://xv-geraldine.invitados.org" },
-            { nombre: "Alexa & Esmeralda", tipo: "xv", fecha: "2025-11-15", url: "https://alexa-esmeralda.invitados.org" },
-            { nombre: "Natalia Estevez", tipo: "xv", fecha: "2025-12-06", url: "https://natalia-estevez.invitados.org" },
-            { nombre: "Ainhoa Alejandra", tipo: "xv", fecha: "2025-12-20", url: "https://xv-ainhoa-alejandra.invitados.org" },
-            { nombre: "Ariadna Carolina", tipo: "xv", fecha: "2025-12-21", url: "https://xv-ariadna.invitados.org" },
-            { nombre: "Flor Isabel", tipo: "xv", fecha: "2026-02-07", url: "https://xv-flor-isabel.invitados.org" },
-            { nombre: "Camila Espinoza", tipo: "xv", fecha: "2026-01-10", url: "https://xv-camila.invitados.org" }
-        ];
-        function formatDate(d){return new Date(d).toLocaleDateString('es-MX',{year:'numeric',month:'short',day:'numeric'});}
-        function renderEvents(filter='boda'){
-            const grid=document.getElementById('eventsGrid');
-            if(!grid)return;
-            let filtered=filter==='all'?eventosData:eventosData.filter(e=>e.tipo===filter);
-            filtered.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
-            grid.innerHTML=filtered.map(e=>`
-                <div class="event-card">
-                    <div class="event-header ${e.tipo}">
-                        <div class="event-type">${e.tipo==='boda'?'Boda':'XV Anos'}</div>
-                        <div class="event-name">${e.nombre}</div>
-                        <div class="event-date"><i class="fas fa-calendar"></i> ${formatDate(e.fecha)}</div>
-                    </div>
-                    <div class="event-body">
-                        <a href="${e.url}" target="_blank" class="event-btn"><i class="fas fa-external-link-alt"></i> Ver Invitacion</a>
-                        <a href="${e.url}/selector.html" target="_blank" class="event-btn" style="margin-top:10px;background:var(--secondary);color:var(--primary);"><i class="fas fa-images"></i> Selector de Fotos</a>
-                    </div>
-                </div>`).join('');
-        }
-        document.querySelectorAll('.filter-btn').forEach(btn=>{
-            btn.addEventListener('click',()=>{
-                document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-                btn.classList.add('active');
-                renderEvents(btn.dataset.filter);
-            });
-        });
-        document.addEventListener('DOMContentLoaded',()=>renderEvents('boda'));
         
         const contactForm = document.getElementById('contactForm');
         if(contactForm) {
@@ -3267,5 +3224,6 @@ window.f7T=f7T;
 <script>window.FORO7_SITE_SLUG="foro7";</script>
 <script src="js/foro7/visitas-foro7.js"></script>
 <script src="js/foro7/foro7-footer.js"></script>
+<script src="js/portafolio.js" defer></script>
 </body>
 </html>
