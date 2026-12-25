@@ -235,6 +235,9 @@
             .proceso-steps::before { display: none; }
         }
         @media (max-width: 768px) {
+            .contacto-grid > *, .ci-item > div { min-width: 0; overflow-wrap: anywhere; }
+            .contact-form { padding: 28px 20px; }
+            .plan-mensual { grid-template-columns: 1fr !important; padding: 28px 20px !important; }
             .nav-links { display: none; }
             .nav-toggle { display: block; }
             .services-grid, .packages-grid, .industries-grid { grid-template-columns: 1fr; }
@@ -554,7 +557,7 @@
         </div>
 
         <!-- CONTENIDO MENSUAL DESTACADO -->
-        <div style="margin-top: 40px; background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02)); border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 36px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;">
+        <div class="plan-mensual" style="margin-top: 40px; background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02)); border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 36px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;">
             <div>
                 <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.3); color:var(--secondary); padding:4px 14px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:2px; margin-bottom:14px;">⭐ RECOMENDADO PARA PYMES</div>
                 <h3 style="font-size:1.8rem; color:#fff; margin-bottom:8px;">Plan Contenido Mensual</h3>

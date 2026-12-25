@@ -43,6 +43,9 @@
             background: var(--light);
         }
 
+        /* Las animaciones que entran de lado no deben ensanchar la página en celular */
+        section { overflow-x: hidden; overflow-x: clip; }
+
         h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
 
         /* PRELOADER */
@@ -1673,6 +1676,9 @@
             .gallery-item:nth-child(1) { grid-column: span 2; }
             .events-grid { grid-template-columns: repeat(2, 1fr); }
             .contact-grid { grid-template-columns: 1fr; }
+            .contact-grid > * { min-width: 0; }
+            .contact-item-text { min-width: 0; overflow-wrap: anywhere; }
+            .contact-form { padding: 32px 20px; }
             .form-row { grid-template-columns: 1fr; }
             .footer-content { grid-template-columns: 1fr; text-align: center; }
         }

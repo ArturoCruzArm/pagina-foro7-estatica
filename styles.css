@@ -495,9 +495,17 @@ h3 {
 
 @media (max-width: 768px) {
     .lang-selector {
-        position: absolute;
-        top: 1rem;
-        right: 7rem;
+        margin-left: auto;
+        margin-right: 0.5rem;
+    }
+    .nav-container .theme-toggle {
+        flex-shrink: 0;
+        margin-right: 0.75rem;
+    }
+}
+@media (max-width: 360px) {
+    .lang-btn {
+        padding: 0.35rem 0.3rem;
     }
 }
 
@@ -3116,6 +3124,11 @@ h3 {
 
     .contact-content {
         grid-template-columns: 1fr;
+    }
+
+    .contact-content > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     .form-row {
