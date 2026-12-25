@@ -1,5 +1,6 @@
 // visitas-foro7.js — Contador de visitas para paginas de Foro 7
 (function(){
+if(!/(^|\.)invitados\.org$/.test(location.hostname))return; // no contar pruebas
 var SB='https://nzpujmlienzfetqcgsxz.supabase.co';
 var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56cHVqbWxpZW56ZmV0cWNnc3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2ODYzMzYsImV4cCI6MjA5MDI2MjMzNn0.xl3lsb-KYj5tVLKTnzpbsdEGoV9ySnswH4eyRuyEH1s';
 var H={'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'};

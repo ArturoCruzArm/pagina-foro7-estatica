@@ -1,11 +1,19 @@
-# Redirects for GitHub Pages
-# Format: from to status_code
-
-# Redirect non-www to www (if needed)
-# http://foro7.com.mx/* https://www.foro7.com.mx/:splat 301!
-
-# Redirect old portfolio links (if you have them)
-# /portfolio/* /index.html 200
-
-# Security: Disable directory listing
+# Direcciones sin .html, igual que en GitHub Pages
 / /index.html 200
+/en /en/ 301
+/en/ /en/index.html 200
+/bodas /bodas.html 200
+/corporativo /corporativo.html 200
+/cotizacion /cotizacion.html 200
+/empresas /empresas.html 200
+/eventos-bodas /eventos-bodas.html 200
+/eventos-escolares /eventos-escolares.html 200
+/eventos-xv /eventos-xv.html 200
+/eventos /eventos.html 200
+/offline /offline.html 200
+/paginas /paginas.html 200
+/paquetes /paquetes.html 200
+/privacidad /privacidad.html 200
+/redes /redes.html 200
+/terminos /terminos.html 200
+/xv-anos /xv-anos.html 200

@@ -1,0 +1,14 @@
+{
+  // Portada de Foro 7 (invitados.org) en Cloudflare.
+  // Por ahora solo se publica en la dirección de prueba *.workers.dev.
+  "name": "foro7-portada",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "sh build.sh" },
+  "assets": {
+    "directory": "./dist",
+    // Conserva las direcciones .html que ya conoce Google (ver _redirects)
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
