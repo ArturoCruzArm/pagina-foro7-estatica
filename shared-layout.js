@@ -20,7 +20,7 @@
         { href: 'corporativo.html', label: 'Corporativo',   emoji: '\uD83D\uDCBC ' },
         { href: 'redes.html',       label: 'Redes',         emoji: '\uD83D\uDCF1 ' },
         { href: 'https://invitaciones-digitales.invitados.org/',     label: 'P\u00e1ginas',  emoji: '\uD83C\uDF10 ' },
-        { href: 'https://paquetes.invitados.org/',    label: 'Paquetes',      emoji: '' },
+        { href: 'https://invitados.org/#paquetes',    label: 'Paquetes',      emoji: '' },
         { href: 'index.html#contacto', label: 'Contacto',   emoji: '', isHash: true }
     ];
 
