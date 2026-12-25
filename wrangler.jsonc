@@ -1,10 +1,12 @@
 {
   // Portada de Foro 7 (invitados.org) en Cloudflare.
-  // Por ahora solo se publica en la dirección de prueba *.workers.dev.
+  // Solo toma la raíz: los subdominios (*.invitados.org) siguen en GitHub Pages
+  // y www lo redirige una regla de Cloudflare.
   "name": "foro7-portada",
   "compatibility_date": "2026-12-01",
   "main": "worker.js",
   "workers_dev": true,
+  "routes": [{ "pattern": "invitados.org/*", "zone_name": "invitados.org" }],
   "build": { "command": "sh build.sh" },
   "assets": {
     "directory": "./dist",
