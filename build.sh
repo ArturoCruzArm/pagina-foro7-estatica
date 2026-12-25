@@ -7,7 +7,7 @@ mkdir dist
 cp *.html *.css *.js *.ico *.png *.jpg *.webp *.svg *.mp3 dist/
 cp manifest.json browserconfig.xml sitemap.xml robots.txt llms.txt humans.txt _headers _redirects dist/
 cp -r images js en .well-known dist/
-rm -f dist/playwright.config.js
+rm -f dist/playwright.config.js dist/worker.js
 
 # Comprime los mismos archivos que comprimía GitHub al publicar (solo dentro de dist/).
 H="npx --yes html-minifier-terser@7.2.0 --collapse-whitespace --remove-comments --minify-css true --minify-js true"

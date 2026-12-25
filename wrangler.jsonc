@@ -3,10 +3,14 @@
   // Por ahora solo se publica en la dirección de prueba *.workers.dev.
   "name": "foro7-portada",
   "compatibility_date": "2026-12-01",
+  "main": "worker.js",
   "workers_dev": true,
   "build": { "command": "sh build.sh" },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Lo demás se sirve directo, sin pasar por worker.js
+    "run_worker_first": ["/background-music.mp3"],
     // Conserva las direcciones .html que ya conoce Google (ver _redirects)
     "html_handling": "none",
     "not_found_handling": "404-page"

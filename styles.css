@@ -2998,6 +2998,55 @@ h3 {
     padding-left: 2rem;
 }
 
+/* Menú de computadora: que quepan todas las opciones; si no caben, menú desplegable */
+@media (min-width: 1240px) {
+    .nav-container {
+        max-width: 1440px;
+    }
+    .nav-menu {
+        gap: 0.9rem;
+    }
+    .nav-menu a {
+        font-size: 0.88rem;
+        white-space: nowrap;
+    }
+    .lang-selector,
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+    .nav-container .theme-toggle {
+        margin-right: 0;
+    }
+}
+@media (min-width: 769px) and (max-width: 1239px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 84px;
+        flex-direction: column;
+        gap: 0.5rem;
+        max-height: calc(100vh - 84px);
+        overflow-y: auto;
+        background-color: #D2691E;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 1.5rem 0;
+    }
+    .nav-menu a {
+        justify-content: center;
+    }
+    .nav-menu.active {
+        left: 0;
+    }
+    .nav-toggle {
+        display: flex;
+    }
+    .lang-selector {
+        margin-left: auto;
+    }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .nav-menu {
