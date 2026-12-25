@@ -12,13 +12,19 @@
   function abrirMenu(si) {
     menu.classList.toggle('abierto', si);
     boton.setAttribute('aria-expanded', si);
-    boton.textContent = si ? 'Cerrar' : 'Menú';
+    boton.textContent = document.documentElement.lang === 'en' ? (si ? 'Close' : 'Menu') : (si ? 'Cerrar' : 'Menú');
   }
   boton.addEventListener('click', function () { abrirMenu(!menu.classList.contains('abierto')); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrirMenu(false); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); boton.focus(); }
   });
+
+  // En celular los paquetes se ven cerrados, para comparar precios sin tanto deslizar
+  if (matchMedia('(max-width: 899px)').matches) document.querySelectorAll('.incluye').forEach(function (d) { d.open = false; });
+
+  var imprimir = $('#imprimir');
+  if (imprimir) imprimir.addEventListener('click', function () { window.print(); });
 
   // Visor de fotos
   var visor = $('.visor');

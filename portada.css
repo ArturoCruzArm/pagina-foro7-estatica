@@ -1,4 +1,4 @@
-/* Diseño nuevo de Foro 7. Lo usan index, bodas, xv-anos, eventos, empresas, invitaciones y referidos.
+/* Diseño nuevo de Foro 7. Lo usan todas las páginas, menos redes, 404 y offline.
    Regla de la casa: fondo blanco y poca tinta; el color lo ponen las fotos. */
 :root {
   --tinta: #2b1233;
@@ -69,6 +69,7 @@ a { color: inherit; }
 @media (min-width: 900px) {
   .entrada { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, .72fr); gap: clamp(1rem, 2vw, 2rem); align-items: end; padding: 0 var(--margen); }
   .entrada h1 { font-size: clamp(2.5rem, 4.9vw, 4.25rem); }
+  [lang="en"] .entrada h1 { font-size: clamp(2rem, 3.9vw, 3.5rem); }
   .entrada-texto { order: -1; padding: 0 1rem 2.5rem 0; }
   .entrada-texto p { font-size: 1.1875rem; margin-top: 1.25rem; }
   .entrada-foto img { height: min(76vh, 46rem); }
@@ -123,6 +124,18 @@ a { color: inherit; }
   .lista-paq { grid-template-columns: 1fr 1.14fr 1fr; align-items: center; gap: 0; }
   .paq { padding: 2rem; }
   .paq.elegido { padding-block: 3rem; position: relative; box-shadow: 0 0 0 2px var(--fucsia); }
+}
+.paq .corto { color: var(--tinta-2); margin-top: .15rem; }
+.incluye { margin: .6rem 0 1rem; }
+.incluye summary { min-height: 2.75rem; display: inline-flex; align-items: center; color: var(--fucsia); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; cursor: pointer; list-style: none; }
+.incluye summary::-webkit-details-marker { display: none; }
+.paq .incluye ul { margin: .2rem 0 0; }
+.seis .elegido { box-shadow: 0 0 0 2px var(--fucsia); }
+@media (min-width: 600px) and (max-width: 899px) { .lista-paq.seis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .lista-paq.seis { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1rem; }
+  .seis .paq, .seis .paq.elegido { padding: 1.75rem; }
+  .incluye summary { display: none; }
 }
 
 /* Quiénes somos */
@@ -230,6 +243,42 @@ a { color: inherit; }
 @media (min-width: 900px) {
   .negocios > li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem; padding: 2.25rem 0; }
   .negocios dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; }
+}
+
+/* Listas de eventos, que llena portafolio.js */
+.eventos .sin-foto { aspect-ratio: 4 / 5; background: var(--lila); }
+.eventos .fecha { color: var(--tinta-2); font-size: .9375rem; }
+.eventos .estado { grid-column: 1 / -1; color: var(--tinta-2); }
+.sin-numero li { display: block; }
+.sin-numero li::before { content: none; }
+@media (min-width: 900px) { .sin-numero { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
+
+/* Textos legales */
+.legal { max-width: calc(72ch + var(--margen) * 2); }
+.legal h2 { font-size: 1.5rem; margin: 2.25rem 0 .6rem; }
+.legal p, .legal li { margin-top: .5rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal .date { color: var(--tinta-2); }
+
+/* Cotización para imprimir */
+.renglon { display: grid; gap: .75rem; padding: 1.5rem 0; border-top: 1px solid var(--linea); }
+.renglon h2, .condiciones h2 { font-size: 1.625rem; }
+.renglon .precio { font: 600 2rem/1.2 var(--texto); letter-spacing: -.02em; }
+.renglon li, .condiciones li { list-style: disc; margin: .3rem 0 0 1.15rem; }
+.condiciones p { margin-top: 1rem; color: var(--tinta-2); }
+@media (min-width: 700px) { .renglon { grid-template-columns: 16rem 1fr; gap: 2rem; } }
+@media print {
+  @page { margin: 12mm; }
+  body { font-size: 9.5pt; line-height: 1.35; }
+  .menu, .menu-boton, .pie, .fijo, .cookies, .saltar, .no-imprimir { display: none !important; }
+  .barra, .interior, .seccion { padding: 0; }
+  .interior h1 { font-size: 22pt; }
+  .interior .guia { margin: 2mm 0 3mm; font-size: 10pt; }
+  .renglon { grid-template-columns: 45mm 1fr; gap: 5mm; padding: 2.5mm 0; break-inside: avoid; }
+  .renglon h2, .condiciones h2 { font-size: 13pt; }
+  .renglon .precio { font-size: 15pt; }
+  .renglon li, .condiciones li { margin-top: 0; }
+  .condiciones { break-inside: avoid; border-top: 1px solid var(--linea); padding-top: 3mm; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fijo { transition: none; } }
