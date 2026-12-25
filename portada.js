@@ -112,7 +112,8 @@
       es.forEach(function (e) { tapado[e.target.dataset.sinFijo] = e.isIntersecting; });
       pintar();
     });
-    document.querySelectorAll('[data-sin-fijo]').forEach(function (e) { ojo.observe(e); });
+    // Empieza oculto hasta saber qué hay en pantalla, para que no parpadee al abrir
+    document.querySelectorAll('[data-sin-fijo]').forEach(function (e) { tapado[e.dataset.sinFijo] = true; ojo.observe(e); });
   }
   pintar();
 })();
