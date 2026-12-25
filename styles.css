@@ -2999,7 +2999,7 @@ h3 {
 }
 
 /* Menú de computadora: que quepan todas las opciones; si no caben, menú desplegable */
-@media (min-width: 1240px) {
+@media (min-width: 1270px) {
     .nav-container {
         max-width: 1440px;
     }
@@ -3018,7 +3018,19 @@ h3 {
         margin-right: 0;
     }
 }
-@media (min-width: 769px) and (max-width: 1239px) {
+@media (min-width: 1270px) and (max-width: 1379px) {
+    .nav-menu {
+        gap: 0.45rem;
+    }
+    .nav-menu a {
+        font-size: 0.82rem;
+    }
+    .nav-container .lang-selector {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+    }
+}
+@media (min-width: 769px) and (max-width: 1269px) {
     .nav-menu {
         position: fixed;
         left: -100%;
