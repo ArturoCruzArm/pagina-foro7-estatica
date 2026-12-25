@@ -61,7 +61,7 @@
   <!-- Bodas -->
   <url>
     <loc>https://invitados.org/bodas.html</loc>
-    <lastmod>2026-06-15</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <mobile:mobile/>
@@ -70,7 +70,7 @@
   <!-- XV Años -->
   <url>
     <loc>https://invitados.org/xv-anos.html</loc>
-    <lastmod>2026-06-15</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <mobile:mobile/>
@@ -79,7 +79,7 @@
   <!-- Eventos -->
   <url>
     <loc>https://invitados.org/eventos.html</loc>
-    <lastmod>2026-06-15</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <mobile:mobile/>
@@ -88,7 +88,7 @@
   <!-- Empresas -->
   <url>
     <loc>https://invitados.org/empresas.html</loc>
-    <lastmod>2026-06-15</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <mobile:mobile/>

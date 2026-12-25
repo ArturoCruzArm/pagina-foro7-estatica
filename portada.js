@@ -54,23 +54,24 @@
   }
 
   // El video de YouTube solo se carga al tocarlo
-  var video = $('.video');
-  if (video) video.addEventListener('click', function () {
+  document.querySelectorAll('button.video').forEach(function (video) { video.addEventListener('click', function () {
     var caja = document.createElement('div');
     caja.className = 'video';
     caja.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + video.dataset.video + '?autoplay=1" title="' + video.dataset.titulo + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     video.replaceWith(caja);
-  });
+  }); });
 
   // Formulario: arma el mensaje y abre WhatsApp
   var forma = $('#cotizar');
   if (forma) {
     var fecha = forma.elements.fecha, hoy = new Date();
-    fecha.min = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    if (fecha) fecha.min = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     forma.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = forma.elements, f = fecha.value ? fecha.value.split('-').reverse().join('/') : 'por definir';
-      var t = 'Hola, soy ' + v.nombre.value.trim() + '. Quiero cotizar: ' + v.evento.value + '.\nFecha: ' + f + '.';
+      var v = forma.elements, t = 'Hola, soy ' + v.nombre.value.trim();
+      if (v.negocio && v.negocio.value.trim()) t += ', de ' + v.negocio.value.trim();
+      t += '. Quiero cotizar: ' + v.evento.value + '.';
+      if (fecha) t += '\nFecha: ' + (fecha.value ? fecha.value.split('-').reverse().join('/') : 'por definir') + '.';
       if (v.mensaje.value.trim()) t += '\n' + v.mensaje.value.trim();
       // Con un enlace real, gtag-foro7.js lo cuenta igual que los demás clics a WhatsApp
       var a = document.createElement('a');

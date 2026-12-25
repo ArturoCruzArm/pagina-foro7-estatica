@@ -1,9 +1,9 @@
 ﻿// Service Worker para Producciones Foro 7
-// Version 4.0.0 - Optimized with WebP support and improved caching
+// Version 4.1.0 - Optimized with WebP support and improved caching
 
-const CACHE_NAME = 'foro7-v4.0.0';
-const STATIC_CACHE = 'foro7-static-v4.0.0';
-const IMAGE_CACHE = 'foro7-images-v4.0.0';
+const CACHE_NAME = 'foro7-v4.1.0';
+const STATIC_CACHE = 'foro7-static-v4.1.0';
+const IMAGE_CACHE = 'foro7-images-v4.1.0';
 
 // Core files to cache immediately
 const CORE_ASSETS = [
