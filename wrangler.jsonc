@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-01",
   "main": "worker.js",
   "workers_dev": true,
+  // Las demás ramas se publican en una dirección de prueba, nunca en invitados.org
+  "previews": {},
   "routes": [{ "pattern": "invitados.org/*", "zone_name": "invitados.org" }],
   "build": { "command": "sh build.sh" },
   "assets": {
